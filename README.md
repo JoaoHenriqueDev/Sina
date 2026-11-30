@@ -10,7 +10,7 @@ Projeto do **Hack Brasil 2026**, trilha **Cibersegurança**.
 | --- | --- |
 | Demonstração no navegador, sem instalar nada | https://demo.sina.ia.br |
 | Site | https://sina.ia.br |
-| Vídeo de apresentação | _adicionar o link_ |
+| Vídeo de apresentação | https://youtu.be/tNRLeLgKTwI |
 
 ![Pessoa protegida recebe o aviso de golpe e o familiar é avisado ao mesmo tempo](docs/img/demo-golpe.png)
 
@@ -256,10 +256,6 @@ Erros vêm no formato `{"error": {"code": "...", "message": "..."}}`.
 - Não vê mensagens sem notificação nem notificações com a pré-visualização oculta.
 - A classificação é uma estimativa de risco, não uma certeza. Por isso o familiar só é avisado com certeza alta.
 - O app ainda não está na Play Store; a demonstração no navegador é a forma de testar sem instalar.
-
-## Equipe
-
-_Adicionar os nomes e os links dos perfis._
 
 ## Licença
 
