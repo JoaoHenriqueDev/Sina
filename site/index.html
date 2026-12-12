@@ -385,6 +385,23 @@ footer nav a:hover { color: var(--orange-soft); text-decoration: underline; }
   .phone { transform: none !important; }
   .stat { animation: none !important; }
 }
+/* formulário "quero testar" */
+.signup .wrap { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(28px, 6vw, 88px); align-items: start; }
+.lead-form { display: grid; gap: 18px; background: var(--surface); border-radius: 28px; padding: clamp(20px, 4vw, 32px); box-shadow: inset 0 0 0 1px var(--line); }
+.lead-form label, .lead-form legend { display: grid; gap: 6px; font-weight: 600; font-size: 15px; }
+.lead-form input[type=text], .lead-form input[type=email], .lead-form textarea { font: 400 16px/1.4 var(--f-body); color: var(--fg); background: var(--bg); border: 0; box-shadow: inset 0 0 0 1.5px var(--line); border-radius: 14px; padding: 12px 14px; min-height: 48px; width: 100%; box-sizing: border-box; }
+.lead-form textarea { resize: vertical; }
+.lead-form fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; }
+.lead-form legend { margin-bottom: 4px; }
+.lead-form .opt, .lead-form .check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; color: var(--muted); }
+.lead-form .opt input, .lead-form .check input { accent-color: var(--orange); width: 20px; height: 20px; margin: 1px 0 0; flex: none; }
+.lead-form .check a { color: var(--orange-soft); }
+.lead-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.lead-form .btn { justify-self: start; padding: 0 28px; }
+.form-status { min-height: 1.4em; font-size: 15px; }
+.form-status.ok { color: var(--ok); }
+.form-status.err { color: var(--danger); }
+@media (max-width: 900px) { .signup .wrap { grid-template-columns: minmax(0, 1fr); } }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -566,7 +583,7 @@ footer nav a:hover { color: var(--orange-soft); text-decoration: underline; }
           <ol><li>O cliente usa o Sina e autoriza compartilhar o nível de risco com o banco dele.</li><li>Na hora do Pix, o banco consulta o Sina.</li><li>O Sina responde só o risco, o tipo de golpe e quando a mensagem chegou. Nunca o texto nem dados pessoais.</li><li>O banco decide: segurar o Pix, pedir confirmação ou mostrar um aviso.</li></ol>
         </div>
       </div>
-      <p class="src">A versão para bancos e cooperativas ainda não está disponível: estamos buscando os primeiros parceiros para um piloto. O banco não lê as mensagens do cliente; quem confere é o app do Sina, com o consentimento da pessoa.</p>
+      <p class="src">A versão para bancos e cooperativas ainda não está disponível: estamos buscando os primeiros parceiros para um piloto. O banco não lê as mensagens do cliente; quem confere é o app do Sina, com o consentimento da pessoa. Quer conversar sobre um piloto? <a href="#testar">Fale com a gente</a>.</p>
     </div>
   </section>
 
@@ -609,10 +626,36 @@ footer nav a:hover { color: var(--orange-soft); text-decoration: underline; }
           <p>Feito para quem recebe as mensagens e para quem fica preocupado do outro lado.</p>
           <div class="acts">
             <a class="btn" href="/demo/">Testar a demo agora</a>
+            <a class="btn" href="#testar">Quero testar o app</a>
             <span class="later"><span class="dot"></span>App para Android em breve</span>
           </div>
         </div>
       </div>
+    </div>
+  </section>
+  <!-- 6. quero testar -->
+  <section class="signup" id="testar" aria-labelledby="h-testar">
+    <div class="wrap">
+      <div style="display:grid;gap:18px">
+        <p class="eyebrow">Quero testar</p>
+        <h2 class="big" id="h-testar">Quer testar o Sina antes de todo mundo?</h2>
+        <p class="lead">Deixe seu contato para testar o app para Android quando ele sair, ou para conversar sobre um piloto com seu banco ou cooperativa. A equipe responde por e-mail.</p>
+      </div>
+      <form class="lead-form" id="form-testar">
+        <label>Nome<input type="text" name="name" required maxlength="80" autocomplete="name"></label>
+        <label>E-mail<input type="email" name="email" required maxlength="254" autocomplete="email"></label>
+        <fieldset>
+          <legend>O que você quer?</legend>
+          <label class="opt"><input type="radio" name="profile" value="SELF" required>Proteger o meu celular</label>
+          <label class="opt"><input type="radio" name="profile" value="FAMILY">Proteger um familiar, como pais e avós</label>
+          <label class="opt"><input type="radio" name="profile" value="INSTITUTION">Conversar sobre um piloto (banco, cooperativa ou fintech)</label>
+        </fieldset>
+        <label>Mensagem (opcional)<textarea name="message" maxlength="1000" rows="3"></textarea></label>
+        <div class="hp" aria-hidden="true"><label>Não preencha<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <label class="check"><input type="checkbox" name="consent" required><span>Aceito que o Sina use estes dados só para falar comigo sobre o teste, como explica a <a href="privacidade.html#formulario">Política de privacidade</a>.</span></label>
+        <button class="btn pri" type="submit">Quero testar</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
     </div>
   </section>
 </main>
@@ -680,6 +723,27 @@ footer nav a:hover { color: var(--orange-soft); text-decoration: underline; }
     });
     zone.addEventListener('pointerleave', function () { phone.style.setProperty('--rx', '0deg'); phone.style.setProperty('--ry', '0deg'); });
   }
+
+  /* formulário "quero testar": manda para a API, que avisa a equipe por e-mail */
+  var form = document.getElementById('form-testar');
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var st = form.querySelector('.form-status'), bt = form.querySelector('button'), f = form.elements;
+    st.className = 'form-status'; st.textContent = 'Enviando…'; bt.disabled = true;
+    fetch('https://sinaapimobile.sina.ia.br/interesse', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: f.name.value, email: f.email.value, profile: f.profile.value,
+        message: f.message.value, consent: f.consent.checked, website: f.website.value })
+    }).then(function (res) {
+      if (!res.ok) throw res.status;
+      form.reset(); st.className = 'form-status ok'; st.textContent = 'Recebemos! Vamos responder no seu e-mail.';
+    }).catch(function (code) {
+      st.className = 'form-status err';
+      st.textContent = code === 429 ? 'Muitos envios seguidos. Tente de novo daqui a uma hora.'
+        : code === 400 ? 'Confira os campos e tente de novo.'
+        : 'Não deu para enviar agora. Tente de novo mais tarde.';
+    }).then(function () { bt.disabled = false; });
+  });
 
   /* cena fixa do "como funciona" */
   var steps = Array.prototype.slice.call(document.querySelectorAll('.step'));
