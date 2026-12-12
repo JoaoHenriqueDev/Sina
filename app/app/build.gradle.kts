@@ -44,7 +44,7 @@ android {
         release {
             signingConfig = signingConfigs.findByName("release")
             optimization {
-                enable = true
+                enable = false // Com true, o R8 remove o construtor de WorkDatabase_Impl (WorkManager) e o release fecha ao abrir.
                 packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
             }
         }

@@ -8,6 +8,7 @@ import androidx.core.app.NotificationCompat
 import androidx.core.os.BundleCompat
 import br.ia.sina.container
 import br.ia.sina.data.Role
+import br.ia.sina.data.Verdict
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -18,7 +19,16 @@ class SinaNotificationListener : NotificationListenerService() {
     private val batcher = MessageBatcher(scope, clock = System::currentTimeMillis) { batch ->
         val state = container.prefs.current()
         if (state.role == Role.PROTECTED && state.consentAccepted) {
-            AnalysisWorker.enqueue(this, batch)
+            val d = SmartFilter.decidir(this, batch)
+            val local = when {
+                d.acao == DecisionPolicy.Acao.ALERTA_E_NUVEM ->
+                    SmartFilter.alertaLocal(this, batch.source, batch.firstReceivedAt, Verdict.SCAM, d.fortes)
+                // Sem internet a nuvem não responde: regra forte vira alerta de reserva na hora.
+                d.fortes.isNotEmpty() && !SmartFilter.online(this) ->
+                    SmartFilter.alertaLocal(this, batch.source, batch.firstReceivedAt, Verdict.SUSPICIOUS, d.fortes)
+                else -> null
+            }
+            if (d.acao != DecisionPolicy.Acao.FICA) AnalysisWorker.enqueue(this, batch, d, local)
         }
     }
     private val recent = object : LinkedHashMap<Int, Long>(64, 0.75f, true) {
