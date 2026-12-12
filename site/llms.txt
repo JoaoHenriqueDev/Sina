@@ -1,6 +1,6 @@
 # Sina
 
-> Sina é um app para Android que confere as mensagens de SMS e WhatsApp de quem você quer proteger, como pais e avós. Se for golpe, mostra um aviso grande na tela e avisa a família na hora, antes de alguém fazer um Pix. Os dados pessoais nunca saem do celular.
+> Sina é um app para Android que confere as mensagens de SMS e WhatsApp de quem você quer proteger, como pais e avós. Se for golpe, mostra um aviso grande na tela e avisa a família na hora, antes de alguém fazer um Pix. Os dados pessoais das mensagens nunca saem do celular.
 
 Finalista do Hack Brasil 2026, trilha Cibersegurança. Código aberto (licença MIT): https://github.com/JoaoHenriqueDev/Sina
 
