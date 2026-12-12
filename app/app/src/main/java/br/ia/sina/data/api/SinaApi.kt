@@ -56,6 +56,9 @@ data class AnalyzeRequest(
     val receivedAt: String,
     val messageCount: Int? = null,
     val context: String? = null,
+    /** Alerta já mostrado pelo celular (piso: a nuvem só pode aumentar). APIs antigas ignoram. */
+    val localVerdict: String? = null,
+    val localRules: List<String>? = null,
 )
 
 @Serializable
