@@ -256,6 +256,46 @@ class AnalysisServiceTest {
         return existing;
     }
 
+    private AnalyzeRequest withLocal(Verdict local) {
+        return new AnalyzeRequest(Source.WHATSAPP, TEXT, List.of(), Instant.now(), 1, null, local, List.of("R-NUMERO-NOVO-DINHEIRO"));
+    }
+
+    @Test
+    void llmDizSeguroMasCelularJaAlertouGolpeMantemGolpeENotifica() {
+        llmReturns(Verdict.SAFE, ScamType.NONE, 0.97);
+
+        AnalyzeResponse response = service.analyze(device, withLocal(Verdict.SCAM));
+
+        assertThat(response.verdict()).isEqualTo(Verdict.SCAM);
+        assertThat(response.confidence()).isGreaterThanOrEqualTo(AnalysisService.NOTIFY_THRESHOLD);
+        assertThat(response.guardianNotified()).isTrue();
+        ArgumentCaptor<Alert> alert = ArgumentCaptor.forClass(Alert.class);
+        verify(alertRepository).save(alert.capture());
+        assertThat(alert.getValue().getFamilySummary()).contains("R-NUMERO-NOVO-DINHEIRO").doesNotContain(TEXT);
+    }
+
+    @Test
+    void llmSoPodeAumentarOAlertaDoCelular() {
+        llmReturns(Verdict.SCAM, ScamType.FALSE_RELATIVE, 0.95);
+        assertThat(service.analyze(device, withLocal(Verdict.SUSPICIOUS)).verdict()).isEqualTo(Verdict.SCAM);
+    }
+
+    @Test
+    void falhaDoLlmSemSinaisMasComAlertaDoCelularGravaAlerta() {
+        when(openAi.classify(any(), anyString(), anyList(), any())).thenThrow(new RuntimeException("fora do ar"));
+
+        AnalyzeResponse response = service.analyze(device, withLocal(Verdict.SUSPICIOUS));
+
+        assertThat(response.verdict()).isEqualTo(Verdict.SUSPICIOUS);
+        verify(alertRepository).save(any());
+    }
+
+    @Test
+    void semAlertaDoCelularONuvemDecide() {
+        llmReturns(Verdict.SAFE, ScamType.NONE, 0.9);
+        assertThat(service.analyze(device, request(List.of())).verdict()).isEqualTo(Verdict.SAFE);
+    }
+
     private void llmReturns(Verdict verdict, ScamType type, double confidence) {
         when(openAi.classify(any(), anyString(), anyList(), any()))
                 .thenReturn(new LlmVerdict(verdict, type, confidence, "Mensagem ao idoso", "Resumo ao familiar"));
