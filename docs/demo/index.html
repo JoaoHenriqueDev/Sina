@@ -59,7 +59,8 @@ button{cursor:pointer}
 .brand{height:60px;flex-shrink:0;display:flex;align-items:center;gap:10px;padding:0 4px 0 24px;font-size:21px;font-weight:500}
 .brand .grow{display:flex;align-items:center;gap:10px}
 .hero{padding:10px 24px 28px;display:flex;flex-direction:column;gap:12px}
-.hero h1{margin:0;font-size:32px;line-height:38px;font-weight:500}
+.t{margin:.67em 0;font-size:2em;font-weight:700}
+.hero h3{margin:0;font-size:32px;line-height:38px;font-weight:500}
 .hero p{margin:0;font-size:15px;line-height:23px;color:var(--sub)}
 .hero p.big{font-size:18px;line-height:27px;color:var(--sub-strong)}
 .hero b{color:#fff;font-weight:500}
@@ -526,7 +527,7 @@ function commonScreens(app, {roleKey, afterRole}) {
       const last = i === ONBOARDING.length - 1;
       return {
         html: `<div class="hero" style="flex:1;justify-content:flex-end;padding-bottom:24px">${ILLUS[i]}
-            <h1 style="font-size:31px;line-height:37px;margin-top:8px">${ONBOARDING[i][0]}</h1><p>${ONBOARDING[i][1]}</p>
+            <h3 class="t" style="font-size:31px;line-height:37px;margin-top:8px">${ONBOARDING[i][0]}</h3><p>${ONBOARDING[i][1]}</p>
             <div class="dots" role="img" aria-label="Página ${i + 1} de 3">${[0, 1, 2].map(k => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div></div>
           <div class="sheet" style="flex:0 0 auto;gap:12px;padding-bottom:16px"><div style="padding:0 8px"><div style="font-size:20px;font-weight:500">Bem-vindo ao Sina</div><div style="font-size:14.5px;color:var(--muted);margin-top:2px">Cadastro rápido, sem senha.</div></div>
             <button class="btn" data-next>${last ? 'Começar' : 'Continuar'}</button>
@@ -538,7 +539,7 @@ function commonScreens(app, {roleKey, afterRole}) {
       };
     },
     role: () => ({
-      html: `<div class="hero" style="padding-top:20px">${logo(80)}<h1>Bem-vindo ao Sina</h1>
+      html: `<div class="hero" style="padding-top:20px">${logo(80)}<h3 class="t">Bem-vindo ao Sina</h3>
           <p>O Sina avisa quando uma mensagem de SMS ou WhatsApp parece golpe. Quem vai usar este celular?</p></div>
         <div class="sheet" style="gap:12px">
           <button class="radio on" role="radio" aria-checked="true"><span class="dot"></span><span><b>${cards[roleKey][0]}</b><span class="s">${cards[roleKey][1]}</span></span></button>
@@ -777,7 +778,7 @@ P.screens = {
   }),
 
   access: mode => ({
-    html: `<div class="hero" style="padding-top:20px">${logo(68)}<h1>Acesso às notificações</h1><p>Para conferir as mensagens, o Sina precisa ver as notificações deste celular.</p></div>
+    html: `<div class="hero" style="padding-top:20px">${logo(68)}<h3 class="t">Acesso às notificações</h3><p>Para conferir as mensagens, o Sina precisa ver as notificações deste celular.</p></div>
       <div class="sheet" style="gap:16px">${['Toque em Abrir configurações.', 'Encontre o Sina e ligue "Permitir acesso a notificações".', 'Confirme tocando em Permitir.'].map((t, i) => `<div style="display:flex;gap:14px;align-items:center"><span class="stepnum">${i + 1}</span><span style="font-size:15px;line-height:21px">${t}</span></div>`).join('')}
         <div class="note">${icon('bell', '#1A1B21', 22)}<span>O Android vai avisar que o Sina poderá ler suas notificações. É assim que ele confere SMS e WhatsApp. Outras notificações são ignoradas.</span></div>
         <span class="grow"></span>
@@ -801,7 +802,7 @@ P.screens = {
          <div class="empty" style="font-size:13px">Seu familiar é notificado só em caso de golpe.</div>`
       : `<div class="empty">Nenhum aviso até agora. Quando uma mensagem parecer golpe, ela aparece aqui.</div>`;
     return {
-      html: `${brandbar(true)}<div class="hero" style="padding-top:6px">${pill}<h1>${P.listenerOn ? 'Conferindo SMS e WhatsApp' : 'Proteção desligada'}</h1><p>${esc(sub)}</p></div>
+      html: `${brandbar(true)}<div class="hero" style="padding-top:6px">${pill}<h3 class="t">${P.listenerOn ? 'Conferindo SMS e WhatsApp' : 'Proteção desligada'}</h3><p>${esc(sub)}</p></div>
         <div class="sheet"><span class="section">Avisos recentes</span>${list}
           <span class="grow"></span>
           ${P.listenerOn ? '' : `<button class="btn outline" data-enable>Ativar proteção</button>`}
@@ -824,7 +825,7 @@ P.screens = {
     const told = scam && a.guardianNotified ? `<span class="pill" style="background:var(--selected);color:var(--text)">${icon('bell', '#1A1B21', 16)}${names.length ? `Aviso enviado para ${esc(joinNames(names))}` : 'Seu familiar foi avisado'}</span>` : '';
     return {
       html: `${topbar('Aviso', true)}<div class="hero" style="padding-top:2px;gap:14px">${verdictBadge(a.verdict, 68, 38)}
-          <h1 style="font-size:${scam ? 38 : 34}px;line-height:${scam ? 46 : 42}px">${titleFor(a.verdict)}</h1>${msg ? `<p class="big">${esc(msg)}</p>` : ''}</div>
+          <h3 class="t" style="font-size:${scam ? 38 : 34}px;line-height:${scam ? 46 : 42}px">${titleFor(a.verdict)}</h3>${msg ? `<p class="big">${esc(msg)}</p>` : ''}</div>
         <div class="sheet"><div class="msgcard"><small>${a.source === 'WHATSAPP' ? 'Mensagem do WhatsApp' : 'SMS'} · ${hhmm(a.at)}</small><p>${esc(DESC[a.scamType] || 'Mensagem com sinais de golpe.')}</p></div>${decisaoHtml(a)}
           ${told}${scam ? '' : '<div class="empty" style="font-size:14px">Seu familiar não é notificado de suspeitas. O aviso aparece só no histórico dele.</div>'}
           <span class="grow"></span>
@@ -1051,7 +1052,7 @@ G.screens = {
         <span class="grow"><span style="font-size:17px;font-weight:500">${esc(p.name)}</span><br>${pill}</span></div>${foot}</div>`;
     }).join('');
     return {
-      html: `${brandbar()}<div class="hero" style="padding-top:6px"><h1>Pessoas protegidas</h1><p>${esc(summary)}</p></div>
+      html: `${brandbar()}<div class="hero" style="padding-top:6px"><h3 class="t">Pessoas protegidas</h3><p>${esc(summary)}</p></div>
         <div class="sheet">${cards || '<div class="empty">Toque em Proteger alguém e escaneie o código no celular da pessoa que você quer proteger.</div>'}<span class="grow"></span>
           <button class="btn" data-add>${icon('plus', '#FF7A1A', 22, 2.4)}Proteger alguém</button></div>${G.nav('home')}`,
       mount: v => {
@@ -1078,7 +1079,7 @@ G.screens = {
     }).join('');
     const chip = (key, text, on) => `<button class="chip ${on ? 'on' : ''}" data-chip="${esc(key)}" aria-pressed="${on}">${on ? icon('check', '#FF7A1A', 18, 2.4) : ''}${esc(text)}</button>`;
     return {
-      html: `${brandbar()}<div class="hero" style="padding-top:6px"><h1>Alertas</h1></div>
+      html: `${brandbar()}<div class="hero" style="padding-top:6px"><h3 class="t">Alertas</h3></div>
         <div class="sheet flat" style="padding-top:22px"><div class="chips">${G.people.map(p => chip(p.id, p.name, G.filterPerson === p.id)).join('')}${chip('scams', 'Só golpes', G.onlyScams)}</div>
           ${rows || '<div class="empty" style="padding:12px 24px">Nenhum alerta por aqui.</div>'}</div>${G.nav('alerts')}`,
       mount: v => {
@@ -1102,7 +1103,7 @@ G.screens = {
       html: `${topbar(scam ? 'Alerta de golpe' : 'Alerta de suspeita')}
         <div class="hero" style="padding-top:4px;gap:10px">
           <span class="pill" style="background:${scam ? 'var(--scam-bg)' : 'var(--sus-bg)'};color:${scam ? 'var(--scam-fg)' : 'var(--sus-fg)'}">${icon(scam ? 'warning' : 'alert', scam ? '#410002' : '#2B1700', 16)}${scam ? 'Golpe' : 'Suspeita'} · ${Math.round(a.confidence * 100)}% de certeza</span>
-          <h1>${esc(cap(label(a.scamType)))}</h1>${a.familySummary ? `<p>${esc(a.familySummary)}</p>` : ''}</div>
+          <h3 class="t">${esc(cap(label(a.scamType)))}</h3>${a.familySummary ? `<p>${esc(a.familySummary)}</p>` : ''}</div>
         <div class="sheet" style="gap:16px"><div class="card">
             <div class="info"><span>Pessoa</span><span>${esc(person)}</span></div>
             <div class="info"><span>Recebida por</span><span>${a.source === 'WHATSAPP' ? 'WhatsApp' : 'SMS'}</span></div>
@@ -1127,7 +1128,7 @@ G.screens = {
     const shieldIcon = icon('shield', '#fff', 40, 2, p.active ? '' : '<path d="M4 4l16 16" stroke="#FF7A1A"/>');
     return {
       html: `${topbar(p.name)}<div class="hero" style="padding-top:8px;gap:14px"><span class="badge" style="width:72px;height:72px;border-radius:36px;background:var(--raised)">${shieldIcon}</span>
-          <h1>${p.active ? 'Proteção ativa' : 'Proteção desligada'}</h1><p>${esc(text)}</p></div>
+          <h3 class="t">${p.active ? 'Proteção ativa' : 'Proteção desligada'}</h3><p>${esc(text)}</p></div>
         <div class="sheet" style="gap:16px"><span class="section">Causas mais comuns</span>
           <div class="card">${[['bellOff', 'O acesso às notificações foi desligado'], ['battery', 'A economia de bateria fechou o Sina'], ['noWifi', 'Celular desligado ou sem internet']].map(([ic, t]) => `<div class="row" style="min-height:0;padding:14px 16px">${icon(ic, '#2A2C30', 22)}<span style="font-size:15px;line-height:21px">${t}</span></div>`).join('')}</div>
           <div class="empty" style="font-size:14px;line-height:20px">Peça para ${esc(p.name)} abrir o Sina. Este aviso some sozinho quando o sinal voltar.</div>
@@ -1138,7 +1139,7 @@ G.screens = {
   },
 
   settings: () => ({
-    html: `${brandbar()}<div class="hero" style="padding-top:6px"><h1>Ajustes</h1></div>
+    html: `${brandbar()}<div class="hero" style="padding-top:6px"><h3 class="t">Ajustes</h3></div>
       <div class="sheet flat"><div class="setlist">
         <div class="set-h">Pessoas que você protege</div>
         ${G.people.length ? '' : '<div class="set-i"><span class="s" style="font-size:14px">Ninguém ligado ainda.</span></div>'}
