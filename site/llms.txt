@@ -33,10 +33,11 @@ O Sina só avisa. Não responde, não apaga e não bloqueia mensagens.
 
 ## Resultados de teste
 
-Avaliação com 100 mensagens fictícias (50 golpes, 40 legítimas e 10 ambíguas): 50 de 50 golpes reconhecidos, a família avisada em 47; 1 de 40 mensagens legítimas marcada por engano, sem nenhum alarme falso para a família. Em 50 tentativas de enganar a IA com ordens escondidas na mensagem, nenhuma deu certo. A IA responde em 2,4 s na mediana. As regras fortes do celular não disparam em nenhuma das 4.923 mensagens normais do corpus usado para calibrá-las. São testes com mensagens fictícias, não com usuários reais.
+Avaliação com 100 mensagens fictícias (50 golpes, 40 legítimas e 10 ambíguas): 50 de 50 golpes reconhecidos, a família avisada em 47; 1 de 40 mensagens legítimas marcada por engano, sem nenhum alarme falso para a família. Em 50 tentativas de enganar a IA com ordens escondidas na mensagem, rodadas contra a API em produção, nenhuma deu certo (detalhes: https://github.com/JoaoHenriqueDev/Sina/blob/main/eval/INJECAO.md). A IA responde em 2,4 s na mediana. As regras fortes do celular não disparam em nenhuma das 4.923 mensagens normais do corpus usado para calibrá-las. São testes com mensagens fictícias, não com usuários reais.
 
 ## Páginas
 
+- [Vídeo de apresentação](https://youtu.be/tNRLeLgKTwI)
 - [Demonstração interativa](https://sina.ia.br/demo/): os dois celulares lado a lado, ligados à API real.
 - [Ajuda](https://sina.ia.br/ajuda.html)
 - [Política de privacidade](https://sina.ia.br/privacidade.html)
