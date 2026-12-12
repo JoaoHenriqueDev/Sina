@@ -47,5 +47,5 @@ Avaliação com 100 mensagens fictícias (50 golpes, 40 legítimas e 10 ambígua
 ## Perguntas frequentes
 
 - Funciona em iPhone? Por enquanto só Android. O app do familiar para iPhone está nos planos; a proteção no próprio iPhone ainda está em estudo, porque o iOS não deixa um app ler as notificações de outros.
-- Precisa de internet? Sim, para analisar as mensagens e avisar a família. Se o celular ficar sem sinal por um tempo, o familiar recebe o aviso de proteção desligada.
+- Precisa de internet? Golpes claros são avisados na tela mesmo sem internet. Para conferir as outras mensagens e avisar a família, o Sina precisa de internet. Se o celular ficar sem sinal por um tempo, o familiar recebe o aviso de proteção desligada.
 - Meu familiar vê as minhas mensagens? Não. Ele só recebe o tipo do golpe, um resumo e um trecho sem dados pessoais.
