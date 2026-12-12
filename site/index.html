@@ -1,8 +1,125 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head><body>
-<title>Sina, o aviso antes do Pix</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<!doctype html><html lang="pt-BR"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Sina: aviso de golpe por SMS e WhatsApp antes do Pix</title>
+<meta name="description" content="Sina é um app Android que detecta golpes em mensagens de SMS e WhatsApp, avisa a pessoa na hora e notifica a família, sem guardar dados pessoais.">
+<link rel="canonical" href="https://sina.ia.br/">
+<meta property="og:title" content="Sina: o aviso antes do Pix">
+<meta property="og:description" content="Sina é um app Android que detecta golpes em mensagens de SMS e WhatsApp, avisa a pessoa na hora e notifica a família, sem guardar dados pessoais.">
+<meta property="og:url" content="https://sina.ia.br/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap"></noscript>
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Sina",
+  "operatingSystem": "Android",
+  "applicationCategory": "SecurityApplication",
+  "description": "Sina é um app Android que detecta golpes em mensagens de SMS e WhatsApp, avisa a pessoa na hora e notifica a família, sem guardar dados pessoais.",
+  "url": "https://sina.ia.br/",
+  "inLanguage": "pt-BR"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "O Sina lê as minhas mensagens?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Ele lê o texto das notificações de SMS e WhatsApp do celular, e só isso. Antes de qualquer envio, nomes, telefones, valores e códigos são trocados por marcadores no próprio aparelho."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O que o Sina guarda sobre mim?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Seu cadastro (nome, e-mail e telefone), o vínculo com a família, o texto anonimizado e o resultado da análise. Nada de nomes, números, valores ou códigos. Tudo está explicado na Política de privacidade."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Meu familiar vê as minhas mensagens?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. Em caso de golpe, ele recebe uma notificação com o tipo, um resumo e um trecho sem dados pessoais. Avisos de simples suspeita não geram notificação: aparecem só no histórico do app dele, também sem dados pessoais."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "A inteligência artificial fica com os meus textos?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O texto anonimizado é analisado por um modelo da OpenAI, configurado para não armazenar as conversas. As notificações push passam pelo Firebase, do Google, e os e-mails pelo Resend."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Preciso criar conta ou senha?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Você faz um cadastro rápido com nome, e-mail e telefone. Não existe senha para decorar."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Como ligo um familiar à pessoa protegida?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "A pessoa protegida toca em Ligar familiar e aparece um QR code com um código de 8 números. O familiar escaneia ou digita. O código vale uma vez e expira em 10 minutos."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O Sina apaga ou bloqueia mensagens?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. Ele só avisa. Não responde, não apaga e não bloqueia ninguém."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Precisa de internet?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim, para analisar as mensagens e avisar a família. Se o celular ficar sem sinal por um tempo, o familiar recebe o aviso de proteção desligada."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O que significa “Proteção desligada”?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O celular da pessoa protegida parou de mandar sinal, então as mensagens não estão sendo conferidas. Veja as causas e como resolver na página de ajuda."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Funciona em iPhone?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Por enquanto o Sina é só para Android. O app do familiar para iPhone está nos planos; a proteção no próprio iPhone ainda está em estudo, porque o iOS não deixa um app ler as notificações de outros. Enquanto isso, você pode testar a demo."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Como excluo minha conta e meus dados?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Pelos Ajustes do app. O passo a passo está em Excluir conta e dados. Se precisar de ajuda com qualquer outra coisa, fale com o suporte."
+    }
+   }
+  ]
+ }
+]
+</script>
+</head><body>
 <style>
 /* Conceito: a página começa como o próprio golpe (uma mensagem falsa de "filho com número novo") e vira a demonstração do Sina.
    Cinco cenas: gancho, tamanho do problema, como funciona (cena fixa que troca ao rolar), teste "golpe ou verdadeira", privacidade + convite. */
@@ -73,7 +190,7 @@ section { padding-block: clamp(64px, 10vw, 128px); }
 /* 1. gancho */
 .hero { padding-block: clamp(36px, 6vw, 80px) clamp(56px, 8vw, 104px); }
 .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
-h1 { font-family: var(--f-display); font-weight: 800; font-size: clamp(46px, 9.2vw, 118px); line-height: .94; letter-spacing: -.035em; }
+.scam { font-family: var(--f-display); font-weight: 800; font-size: clamp(46px, 9.2vw, 118px); line-height: .94; letter-spacing: -.035em; }
 .ln { display: block; overflow: hidden; padding-bottom: .08em; }
 .ln > span { display: block; animation: rise .9s cubic-bezier(.2, .8, .2, 1) both; }
 .ln:nth-child(2) > span { animation-delay: .12s; }
@@ -81,6 +198,8 @@ h1 { font-family: var(--f-display); font-weight: 800; font-size: clamp(46px, 9.2
 @keyframes rise { from { transform: translateY(105%); } to { transform: none; } }
 .hero .lead { margin-top: 28px; }
 .hero .lead b { color: var(--fg); font-weight: 600; }
+.hero h1 { margin-top: 30px; font-family: var(--f-display); font-weight: 700; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.15; letter-spacing: -.01em; max-width: 26ch; text-wrap: balance; }
+.hero .value { margin-top: 12px; color: var(--muted); font-size: clamp(16px, 1.4vw, 18px); max-width: 56ch; }
 .scroll-hint { margin-top: 36px; display: inline-flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); text-decoration: none; }
 .scroll-hint svg { animation: bob 1.8s ease-in-out infinite; }
 @keyframes bob { 50% { transform: translateY(5px); } }
@@ -104,7 +223,7 @@ h1 { font-family: var(--f-display); font-weight: 800; font-size: clamp(46px, 9.2
 .screen.alerted .sheet { transform: none; }
 .screen.alerted .chat { filter: blur(2px) brightness(.6); transition: filter .4s; }
 .sheet .tile { width: 44px; height: 44px; background: #2A2C30; }
-.sheet h3 { font-family: var(--f-display); font-weight: 800; font-size: 34px; line-height: 1; color: #93000A; letter-spacing: -.02em; }
+.sheet .t { font-family: var(--f-display); font-weight: 800; font-size: 34px; line-height: 1; color: #93000A; letter-spacing: -.02em; }
 .sheet p { font-size: 14.5px; line-height: 1.45; color: #44474F; }
 .sheet .note { font-size: 13px; color: #1A1B21; font-weight: 600; }
 .sheet .chip { align-self: flex-start; font-size: 12.5px; font-weight: 600; background: #C9F0D4; color: #00210E; padding: 4px 10px; border-radius: 12px; }
@@ -269,20 +388,22 @@ footer nav a:hover { color: var(--orange-soft); text-decoration: underline; }
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#topo" aria-label="Sina, início"><span class="tile" style="width:36px;height:36px"><svg viewBox="0 0 64 64"><use href="#sina"/></svg></span>Sina</a>
-    <a class="pill go" href="https://demo.sina.ia.br" target="_blank" rel="noopener">Ver a demo<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+    <a class="pill go" href="/demo/">Ver a demo<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
   </div>
 </header>
 
 <main id="topo">
   <!-- 1. gancho -->
-  <section class="hero" aria-labelledby="h1">
+  <section class="hero" aria-labelledby="titulo">
     <div class="wrap">
       <div>
         <p class="eyebrow" style="margin-bottom:22px">Mensagem nova · número desconhecido</p>
-        <h1 id="h1"><span class="ln"><span>Oi mãe,</span></span><span class="ln"><span>mudei de</span></span><span class="ln"><span>número.</span></span></h1>
+        <p class="scam"><span class="ln"><span>Oi mãe,</span></span><span class="ln"><span>mudei de</span></span><span class="ln"><span>número.</span></span></p>
         <p class="lead">Esta mensagem é falsa. O Brasil registrou <b>mais de 2 milhões de estelionatos em 2025</b>, e muitos começam exatamente assim. Você perceberia a tempo?</p>
+        <h1 id="titulo">Sina avisa você e sua família quando chega um golpe por SMS ou WhatsApp</h1>
+        <p class="value">Sina é um app para Android que confere as mensagens de SMS e WhatsApp de quem você quer proteger, como pais e avós. Se for golpe, mostra um aviso grande na tela e avisa a família na hora, antes de alguém fazer um Pix. Os dados pessoais nunca saem do celular.</p>
         <div class="cta-row">
-          <a class="btn pri" href="https://demo.sina.ia.br" target="_blank" rel="noopener">Ver a demo<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+          <a class="btn pri" href="/demo/">Ver a demo<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
           <a class="scroll-hint" href="#problema">ou role para ver como funciona
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
         </div>
@@ -298,7 +419,7 @@ footer nav a:hover { color: var(--orange-soft); text-decoration: underline; }
             </div>
             <div class="sheet" role="status" aria-live="polite">
               <span class="tile"><svg viewBox="0 0 64 64"><use href="#sina"/></svg></span>
-              <h3>Isso é golpe.</h3>
+              <p class="t">Isso é golpe.</p>
               <p id="sheetText">Não faça o Pix. Ligue para seu familiar no número de sempre e confirme.</p>
               <span class="note" id="sheetNote"></span>
               <span class="chip">Maria foi avisada</span>
@@ -392,21 +513,38 @@ footer nav a:hover { color: var(--orange-soft); text-decoration: underline; }
   </section>
 
   <!-- perguntas frequentes -->
+  <!-- prova: só fatos verificáveis -->
+  <section class="problem" id="resultados" aria-labelledby="h-proof">
+    <div class="wrap">
+      <div style="display:grid;gap:18px">
+        <p class="eyebrow">Finalista do Hack Brasil 2026 · trilha Cibersegurança</p>
+        <h2 class="big" id="h-proof">Testado antes de pedir sua confiança.</h2>
+        <p class="lead">Avaliamos o Sina com 100 mensagens fictícias (50 golpes, 40 legítimas e 10 ambíguas) e com 50 tentativas de enganar a IA escondendo ordens dentro do golpe. O código é aberto, no GitHub.</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><span class="n">50/50</span><span class="l">golpes reconhecidos; em 47 deles a família foi avisada.</span></div>
+        <div class="stat"><span class="n">1 de 40</span><span class="l">mensagens legítimas marcadas por engano, e nenhum alarme falso para a família.</span></div>
+        <div class="stat"><span class="n">0 de 50</span><span class="l">tentativas de enganar a IA deram certo.</span></div>
+      </div>
+      <p class="src">Testes com mensagens fictícias, não com usuários reais. Método e resultados no <a href="https://github.com/JoaoHenriqueDev/Sina/blob/main/eval/RESULTADOS.md" target="_blank" rel="noopener">GitHub</a>, onde está todo o <a href="https://github.com/JoaoHenriqueDev/Sina" target="_blank" rel="noopener">código do Sina</a> (licença MIT).</p>
+    </div>
+  </section>
+
   <section class="faq" id="faq" aria-labelledby="h-faq">
     <div class="wrap">
       <div class="faqhead"><p class="eyebrow">Perguntas frequentes</p><h2 class="big" id="h-faq">O que as pessoas perguntam antes de confiar.</h2></div>
       <div class="faqlist">
 <details><summary>O Sina lê as minhas mensagens?</summary><div><p>Ele lê o texto das notificações de <b>SMS e WhatsApp</b> do celular, e só isso. Antes de qualquer envio, nomes, telefones, valores e códigos são trocados por marcadores no próprio aparelho.</p></div></details>
 <details><summary>O que o Sina guarda sobre mim?</summary><div><p>Seu cadastro (nome, e-mail e telefone), o vínculo com a família, o <b>texto anonimizado</b> e o resultado da análise. Nada de nomes, números, valores ou códigos. Tudo está explicado na <a href="privacidade.html">Política de privacidade</a>.</p></div></details>
-<details><summary>Meu familiar vê as minhas mensagens?</summary><div><p>Não. Em caso de <b>golpe</b>, ele recebe o tipo, um resumo e um trecho sem dados pessoais. Avisos de simples suspeita ficam só com você.</p></div></details>
-<details><summary>A inteligência artificial fica com os meus textos?</summary><div><p>O texto anonimizado é analisado por um modelo da OpenAI, que, pelo nosso acordo, não o guarda. As notificações push passam pelo Firebase, do Google, e os e-mails pelo Resend.</p></div></details>
+<details><summary>Meu familiar vê as minhas mensagens?</summary><div><p>Não. Em caso de <b>golpe</b>, ele recebe uma notificação com o tipo, um resumo e um trecho sem dados pessoais. Avisos de simples suspeita não geram notificação: aparecem só no histórico do app dele, também sem dados pessoais.</p></div></details>
+<details><summary>A inteligência artificial fica com os meus textos?</summary><div><p>O texto anonimizado é analisado por um modelo da OpenAI, configurado para não armazenar as conversas. As notificações push passam pelo Firebase, do Google, e os e-mails pelo Resend.</p></div></details>
 <details><summary>Preciso criar conta ou senha?</summary><div><p>Você faz um cadastro rápido com nome, e-mail e telefone. Não existe senha para decorar.</p></div></details>
-<details><summary>Como ligo um familiar à pessoa protegida?</summary><div><p>A pessoa protegida toca em <b>Ligar familiar</b> e aparece um QR code com um código de 6 números. O familiar escaneia ou digita. O código vale uma vez e expira em 10 minutos.</p></div></details>
+<details><summary>Como ligo um familiar à pessoa protegida?</summary><div><p>A pessoa protegida toca em <b>Ligar familiar</b> e aparece um QR code com um código de 8 números. O familiar escaneia ou digita. O código vale uma vez e expira em 10 minutos.</p></div></details>
 <details><summary>O Sina apaga ou bloqueia mensagens?</summary><div><p>Não. Ele só <b>avisa</b>. Não responde, não apaga e não bloqueia ninguém.</p></div></details>
 <details><summary>Precisa de internet?</summary><div><p>Sim, para analisar as mensagens e avisar a família. Se o celular ficar sem sinal por um tempo, o familiar recebe o aviso de proteção desligada.</p></div></details>
 <details><summary>O que significa “Proteção desligada”?</summary><div><p>O celular da pessoa protegida parou de mandar sinal, então as mensagens não estão sendo conferidas. Veja as causas e como resolver na <a href="ajuda.html#protecao-desligada">página de ajuda</a>.</p></div></details>
-<details><summary>Funciona em iPhone?</summary><div><p>Por enquanto o Sina é só para Android e chega em breve. Enquanto isso, você pode <a href="https://demo.sina.ia.br" target="_blank" rel="noopener">testar a demo</a>.</p></div></details>
-<details><summary>Como excluo minha conta e meus dados?</summary><div><p>Pelo app ou por e-mail, em <a href="excluir-conta.html">Excluir conta e dados</a>. Se precisar de ajuda com qualquer outra coisa, fale com o <a href="suporte.html">suporte</a>.</p></div></details>
+<details><summary>Funciona em iPhone?</summary><div><p>Por enquanto o Sina é só para Android. O app do familiar para iPhone está nos planos; a proteção no próprio iPhone ainda está em estudo, porque o iOS não deixa um app ler as notificações de outros. Enquanto isso, você pode <a href="/demo/">testar a demo</a>.</p></div></details>
+<details><summary>Como excluo minha conta e meus dados?</summary><div><p>Pelos Ajustes do app. O passo a passo está em <a href="excluir-conta.html">Excluir conta e dados</a>. Se precisar de ajuda com qualquer outra coisa, fale com o <a href="suporte.html">suporte</a>.</p></div></details>
       </div>
     </div>
   </section>
@@ -431,7 +569,7 @@ footer nav a:hover { color: var(--orange-soft); text-decoration: underline; }
           <p>Feito para quem recebe as mensagens e para quem fica preocupado do outro lado.</p>
           <div class="acts">
             <span class="soon"><span class="dot" style="background:var(--orange)"></span>Em breve no Android</span>
-            <a class="btn" href="https://demo.sina.ia.br" target="_blank" rel="noopener">Testar a demo agora</a>
+            <a class="btn" href="/demo/">Testar a demo agora</a>
           </div>
         </div>
       </div>
