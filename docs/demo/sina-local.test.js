@@ -55,9 +55,9 @@ test('o modelo da demo é o mesmo do APK', () => {
 });
 
 test('a cópia em site/demo é igual à demo', () => {
-  for (const f of ['index.html', 'sina-local.js', 'filter-model.json']) {
+  for (const f of ['index.html', 'sina-local.js', 'filter-model.json', 'apple-touch-icon.png']) {
     const copia = path.join(__dirname, '../../site/demo', f);
     if (!fs.existsSync(copia)) continue;
-    assert.strictEqual(fs.readFileSync(copia, 'utf8'), fs.readFileSync(path.join(__dirname, f), 'utf8'), `site/demo/${f} desatualizado: copie de docs/demo`);
+    assert.ok(fs.readFileSync(copia).equals(fs.readFileSync(path.join(__dirname, f))), `site/demo/${f} desatualizado: copie de docs/demo`);
   }
 });
