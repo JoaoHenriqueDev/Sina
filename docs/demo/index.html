@@ -180,6 +180,9 @@ button.set-i:hover{background:rgba(0,0,0,.03)}
 .dots i{width:8px;height:8px;border-radius:4px;background:#6B6D75}
 .dots i.on{width:26px;background:var(--orange)}
 .illus{width:100%;max-width:300px;height:auto;align-self:center}
+.about{margin:36px auto 0;max-width:720px;font-size:15px;line-height:23px;color:var(--page-muted)}
+.about h2{margin:0 0 8px;font-size:20px;line-height:28px;font-weight:500;color:var(--page-text)}
+.about p{margin:0 0 10px}
 .footer{margin-top:32px;font-size:13.5px;line-height:20px;color:var(--page-muted);text-align:center}
 .footer a{color:inherit}
 @media (max-width:860px){
@@ -222,6 +225,12 @@ button.set-i:hover{background:rgba(0,0,0,.03)}
     <section class="col active" id="col-p"><h2>Pessoa protegida</h2><div class="phone"><div class="screen" id="phone-p"></div></div></section>
     <section class="col" id="col-g"><h2>Familiar</h2><div class="phone"><div class="screen" id="phone-g"></div></div></section>
   </div>
+  <section class="about">
+    <h2>O que esta demonstração mostra</h2>
+    <p>O Sina é um app para Android que confere as mensagens de SMS e WhatsApp de quem você quer proteger, como pais e avós. Aqui, os dois celulares do Sina aparecem lado a lado: à esquerda, o da pessoa protegida; à direita, o do familiar.</p>
+    <p>Quando chega uma mensagem, o celular troca nomes, telefones, valores, códigos e links por marcadores. Em seguida, regras e um filtro com IA conferem o texto no próprio aparelho. Se os dois apontam golpe, o aviso aparece na hora. Depois, a IA na nuvem confere o texto anônimo e pode confirmar ou aumentar o alerta, nunca diminuir. Em caso de golpe, o familiar recebe uma notificação com o tipo do golpe e um trecho sem dados pessoais.</p>
+    <p>Para testar: configure os dois celulares, ligue o familiar com o código de 8 números e toque em Simular golpe.</p>
+  </section>
   <p class="footer">No app, a mensagem chega pela notificação do SMS ou do WhatsApp; aqui o botão Simular golpe faz essa chegada. Antes do envio, nomes, valores, números e links são trocados por marcadores, como no app.<br>As regras e a IA do celular rodam aqui no navegador, com o mesmo modelo do app: golpe claro gera alerta na hora, antes da nuvem responder. Marque Modo avião para ver o alerta sem internet. Toque em Como o Sina decidiu, no aviso, para ver as regras e a nota da IA.<br>As permissões do Android são simuladas. Ao desligar o acesso às notificações, o familiar vê a proteção desligada na hora; no app, isso aparece após 30 minutos sem sinal.<br><a href="https://github.com/JoaoHenriqueDev/Sina">Código no GitHub</a></p>
 </main>
 <script src="sina-local.js"></script>
