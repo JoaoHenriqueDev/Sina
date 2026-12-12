@@ -163,9 +163,10 @@ sina/
 ├── app/          app Android (Kotlin)
 ├── api/          API (Java, Spring Boot)
 ├── docs/
-│   ├── demo/     demonstração no navegador
+│   ├── demo/     demonstração no navegador (original)
 │   └── img/      imagens deste README
 ├── eval/         avaliação da IA com mensagens fictícias
+├── site/         site sina.ia.br (site/demo/ é cópia de docs/demo/)
 └── README.md
 ```
 
@@ -220,7 +221,7 @@ curl -s -X DELETE http://localhost:8081/v1/devices/me -H "Authorization: Bearer 
 
 ### Demonstração local
 
-A demonstração é um único arquivo HTML. Para apontá-la para a API local, libere a origem no CORS da API (`CORS_ORIGINS=http://localhost:8099` no `.env`, depois `docker compose up -d`) e rode:
+A demonstração é um arquivo HTML com o motor do celular em `sina-local.js`. Edite sempre `docs/demo/` e copie para `site/demo/`, que é o que o site publica em `sina.ia.br/demo/`; o teste `node --test docs/demo/sina-local.test.js` falha se as duas cópias ficarem diferentes. Para apontá-la para a API local, libere a origem no CORS da API (`CORS_ORIGINS=http://localhost:8099` no `.env`, depois `docker compose up -d`) e rode:
 
 ```bash
 cd docs/demo
