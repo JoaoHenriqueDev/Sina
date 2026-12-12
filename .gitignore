@@ -64,3 +64,7 @@ ehthumbs.db
 *.swp
 *~
 node_modules/
+
+# Python
+__pycache__/
+*.pyc
