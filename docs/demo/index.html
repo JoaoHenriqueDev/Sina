@@ -252,7 +252,7 @@ const ONBOARDING = [
 const CONSENT = [
   ['personAdd', 'Seu cadastro', 'Nome, e-mail e telefone ficam guardados no Sina para identificar você e ligar seu familiar.'],
   ['lock', 'Dados das mensagens ficam no celular', 'Nomes, números, valores e códigos são trocados por marcadores antes do envio.'],
-  ['sparkle', 'Análise por inteligência artificial', 'O texto anonimizado é analisado pela OpenAI, que não o guarda.'],
+  ['sparkle', 'Análise por inteligência artificial', 'O texto anonimizado é analisado pela OpenAI, configurada para não armazenar as conversas.'],
   ['bell', 'Seu familiar é avisado', 'Em caso de golpe, ele recebe o tipo, um resumo e um trecho sem dados pessoais, por notificação (Firebase, do Google) e e-mail (Resend).'],
   ['noDatabase', 'Nada de texto guardado', 'Guardamos só o resultado da análise, nunca a mensagem.'],
 ];
@@ -687,7 +687,7 @@ P.screens = {
       : `<span class="pill" style="background:var(--sus-bg);color:var(--sus-fg)">${icon('alert', '#2B1700', 16)}Proteção desligada</span>`;
     const list = P.alerts.length
       ? `<div class="card">${P.alerts.map((a, i) => `<button class="row" data-open="${i}">${verdictBadge(a.verdict)}<span class="grow"><span class="t">${a.verdict === 'SCAM' ? 'Golpe' : 'Cuidado'}: ${esc(label(a.scamType))}</span><br><span class="s">${a.source === 'WHATSAPP' ? 'WhatsApp' : 'SMS'}</span></span><span class="time">${hhmm(a.at)}</span></button>`).join('')}</div>
-         <div class="empty" style="font-size:13px">Os avisos ficam só neste celular.</div>`
+         <div class="empty" style="font-size:13px">Seu familiar é notificado só em caso de golpe.</div>`
       : `<div class="empty">Nenhum aviso até agora. Quando uma mensagem parecer golpe, ela aparece aqui.</div>`;
     return {
       html: `${brandbar(true)}<div class="hero" style="padding-top:6px">${pill}<h1>${P.listenerOn ? 'Conferindo SMS e WhatsApp' : 'Proteção desligada'}</h1><p>${esc(sub)}</p></div>
@@ -715,7 +715,7 @@ P.screens = {
       html: `${topbar('Aviso', true)}<div class="hero" style="padding-top:2px;gap:14px">${verdictBadge(a.verdict, 68, 38)}
           <h1 style="font-size:${scam ? 38 : 34}px;line-height:${scam ? 46 : 42}px">${titleFor(a.verdict)}</h1>${msg ? `<p class="big">${esc(msg)}</p>` : ''}</div>
         <div class="sheet"><div class="msgcard"><small>${a.source === 'WHATSAPP' ? 'Mensagem do WhatsApp' : 'SMS'} · ${hhmm(a.at)}</small><p>${esc(DESC[a.scamType] || 'Mensagem com sinais de golpe.')}</p></div>
-          ${told}${scam ? '' : '<div class="empty" style="font-size:14px">Avisos de suspeita não são enviados ao seu familiar.</div>'}
+          ${told}${scam ? '' : '<div class="empty" style="font-size:14px">Seu familiar não é notificado de suspeitas. O aviso aparece só no histórico dele.</div>'}
           <span class="grow"></span>
           <button class="btn" data-done>${scam ? 'Entendi, não vou pagar' : 'Entendi'}</button>
           <button class="btn plain" data-second>${scam ? 'Abrir contatos' : 'Pedir ajuda a um familiar'}</button></div>`,
