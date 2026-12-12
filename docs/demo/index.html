@@ -13,8 +13,9 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@500&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@500&display=swap"></noscript>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <style>
 :root{
   --page:#E4E4E7;--page-text:#1A1B21;--page-muted:#44474F;--page-card:#FFFFFF;--page-border:#D4D4DA;
@@ -526,7 +527,7 @@ function commonScreens(app, {roleKey, afterRole}) {
       return {
         html: `<div class="hero" style="flex:1;justify-content:flex-end;padding-bottom:24px">${ILLUS[i]}
             <h1 style="font-size:31px;line-height:37px;margin-top:8px">${ONBOARDING[i][0]}</h1><p>${ONBOARDING[i][1]}</p>
-            <div class="dots" aria-label="Página ${i + 1} de 3">${[0, 1, 2].map(k => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div></div>
+            <div class="dots" role="img" aria-label="Página ${i + 1} de 3">${[0, 1, 2].map(k => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div></div>
           <div class="sheet" style="flex:0 0 auto;gap:12px;padding-bottom:16px"><div style="padding:0 8px"><div style="font-size:20px;font-weight:500">Bem-vindo ao Sina</div><div style="font-size:14.5px;color:var(--muted);margin-top:2px">Cadastro rápido, sem senha.</div></div>
             <button class="btn" data-next>${last ? 'Começar' : 'Continuar'}</button>
             ${last ? '<div style="height:46px"></div>' : `<button class="btn plain small" data-skip style="align-self:flex-end">Pular ${icon('arrow', '#1A1B21', 20)}</button>`}</div>`,
