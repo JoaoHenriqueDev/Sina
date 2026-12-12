@@ -122,7 +122,7 @@ fun ElderHomeScreen(
                     }
                 }
             }
-            Text("Os avisos ficam só neste celular.", style = SinaText.body(13, 18), color = SinaColors.TextSecondary, modifier = Modifier.padding(horizontal = 8.dp))
+            Text("Seu familiar é notificado só em caso de golpe.", style = SinaText.body(13, 18), color = SinaColors.TextSecondary, modifier = Modifier.padding(horizontal = 8.dp))
             PushDown()
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (!listenerOn) {
