@@ -81,7 +81,7 @@ section { padding-block: clamp(64px, 10vw, 128px); }
 /* 1. gancho */
 .hero { padding-block: clamp(36px, 6vw, 80px) clamp(56px, 8vw, 104px); }
 .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
-h1 { font-family: var(--f-display); font-weight: 800; font-size: clamp(46px, 9.2vw, 118px); line-height: .94; letter-spacing: -.035em; }
+.scam { font-family: var(--f-display); font-weight: 800; font-size: clamp(46px, 9.2vw, 118px); line-height: .94; letter-spacing: -.035em; }
 .ln { display: block; overflow: hidden; padding-bottom: .08em; }
 .ln > span { display: block; animation: rise .9s cubic-bezier(.2, .8, .2, 1) both; }
 .ln:nth-child(2) > span { animation-delay: .12s; }
@@ -89,6 +89,8 @@ h1 { font-family: var(--f-display); font-weight: 800; font-size: clamp(46px, 9.2
 @keyframes rise { from { transform: translateY(105%); } to { transform: none; } }
 .hero .lead { margin-top: 28px; }
 .hero .lead b { color: var(--fg); font-weight: 600; }
+.hero h1 { margin-top: 30px; font-family: var(--f-display); font-weight: 700; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.15; letter-spacing: -.01em; max-width: 26ch; text-wrap: balance; }
+.hero .value { margin-top: 12px; color: var(--muted); font-size: clamp(16px, 1.4vw, 18px); max-width: 56ch; }
 .scroll-hint { margin-top: 36px; display: inline-flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); text-decoration: none; }
 .scroll-hint svg { animation: bob 1.8s ease-in-out infinite; }
 @keyframes bob { 50% { transform: translateY(5px); } }
@@ -283,12 +285,14 @@ footer nav a:hover { color: var(--orange-soft); text-decoration: underline; }
 
 <main id="topo">
   <!-- 1. gancho -->
-  <section class="hero" aria-labelledby="h1">
+  <section class="hero" aria-labelledby="titulo">
     <div class="wrap">
       <div>
         <p class="eyebrow" style="margin-bottom:22px">Mensagem nova · número desconhecido</p>
-        <h1 id="h1"><span class="ln"><span>Oi mãe,</span></span><span class="ln"><span>mudei de</span></span><span class="ln"><span>número.</span></span></h1>
+        <p class="scam"><span class="ln"><span>Oi mãe,</span></span><span class="ln"><span>mudei de</span></span><span class="ln"><span>número.</span></span></p>
         <p class="lead">Esta mensagem é falsa. O Brasil registrou <b>mais de 2 milhões de estelionatos em 2025</b>, e muitos começam exatamente assim. Você perceberia a tempo?</p>
+        <h1 id="titulo">Sina avisa você e sua família quando chega um golpe por SMS ou WhatsApp</h1>
+        <p class="value">Sina é um app para Android que confere as mensagens de SMS e WhatsApp de quem você quer proteger, como pais e avós. Se for golpe, mostra um aviso grande na tela e avisa a família na hora, antes de alguém fazer um Pix. Os dados pessoais nunca saem do celular.</p>
         <div class="cta-row">
           <a class="btn pri" href="https://demo.sina.ia.br" target="_blank" rel="noopener">Ver a demo<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
           <a class="scroll-hint" href="#problema">ou role para ver como funciona
