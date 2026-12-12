@@ -222,7 +222,7 @@ section { padding-block: clamp(64px, 10vw, 128px); }
 .screen.alerted .sheet { transform: none; }
 .screen.alerted .chat { filter: blur(2px) brightness(.6); transition: filter .4s; }
 .sheet .tile { width: 44px; height: 44px; background: #2A2C30; }
-.sheet h3 { font-family: var(--f-display); font-weight: 800; font-size: 34px; line-height: 1; color: #93000A; letter-spacing: -.02em; }
+.sheet .t { font-family: var(--f-display); font-weight: 800; font-size: 34px; line-height: 1; color: #93000A; letter-spacing: -.02em; }
 .sheet p { font-size: 14.5px; line-height: 1.45; color: #44474F; }
 .sheet .note { font-size: 13px; color: #1A1B21; font-weight: 600; }
 .sheet .chip { align-self: flex-start; font-size: 12.5px; font-weight: 600; background: #C9F0D4; color: #00210E; padding: 4px 10px; border-radius: 12px; }
@@ -418,7 +418,7 @@ footer nav a:hover { color: var(--orange-soft); text-decoration: underline; }
             </div>
             <div class="sheet" role="status" aria-live="polite">
               <span class="tile"><svg viewBox="0 0 64 64"><use href="#sina"/></svg></span>
-              <h3>Isso é golpe.</h3>
+              <p class="t">Isso é golpe.</p>
               <p id="sheetText">Não faça o Pix. Ligue para seu familiar no número de sempre e confirme.</p>
               <span class="note" id="sheetNote"></span>
               <span class="chip">Maria foi avisada</span>
