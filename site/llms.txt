@@ -9,6 +9,13 @@ Finalista do Hack Brasil 2026, trilha Cibersegurança. Código aberto (licença 
 - A pessoa protegida: quem recebe as mensagens, em geral pais e avós, com um celular Android.
 - O familiar: quem quer ser avisado se chegar um golpe. Os dois celulares são ligados por um código de 8 números, que vale uma vez e expira em 10 minutos.
 
+## Para famílias e para bancos
+
+O golpe por mensagem quase sempre termina num Pix. O banco vê a transferência; o Sina vê o golpe que levou a ela.
+
+- Para famílias (disponível na demo): o app protege pais e avós e avisa a família na hora.
+- Para bancos, cooperativas e fintechs (em construção, buscando parceiros para um piloto): na hora do Pix, o banco poderá consultar o Sina para saber se o cliente recebeu uma mensagem de golpe nas últimas horas. O cliente autoriza esse compartilhamento. O Sina responde só o nível de risco, o tipo de golpe e quando a mensagem chegou, nunca o texto nem dados pessoais. O banco não lê as mensagens do cliente.
+
 ## Como funciona
 
 1. Chega a mensagem. Pode ser SMS ou WhatsApp. O Sina lê as notificações do celular da pessoa protegida.
