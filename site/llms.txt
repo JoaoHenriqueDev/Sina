@@ -6,7 +6,7 @@ Finalista do Hack Brasil 2026, trilha Cibersegurança. Código aberto (licença 
 
 ## Para quem é
 
-- A pessoa protegida: quem recebe as mensagens, em geral pais e avós, com um celular Android.
+- A pessoa protegida: quem recebe as mensagens, com um celular Android. Pode ser você mesmo (autoproteção) ou pais e avós.
 - O familiar: quem quer ser avisado se chegar um golpe. Os dois celulares são ligados por um código de 8 números, que vale uma vez e expira em 10 minutos.
 
 ## Para famílias e para bancos
