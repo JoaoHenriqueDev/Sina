@@ -88,7 +88,7 @@
     "name": "Precisa de internet?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "Sim, para analisar as mensagens e avisar a família. Se o celular ficar sem sinal por um tempo, o familiar recebe o aviso de proteção desligada."
+     "text": "Golpes claros são avisados na tela mesmo sem internet. Para conferir as outras mensagens e avisar a família, o Sina precisa de internet. Se o celular ficar sem sinal por um tempo, o familiar recebe o aviso de proteção desligada."
     }
    },
    {
@@ -331,6 +331,10 @@ section { padding-block: clamp(64px, 10vw, 128px); }
 .pillar h3 { font-family: var(--f-display); font-weight: 700; font-size: 24px; line-height: 1.1; letter-spacing: -.01em; }
 .pillar p { color: var(--muted); font-size: 16px; }
 .pillar svg { color: var(--orange); }
+.pillars.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pillar ul, .pillar ol { margin: 4px 0 0; padding-left: 20px; color: var(--muted); font-size: 16px; display: grid; gap: 6px; }
+.pillar .who { font-family: var(--f-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--orange-soft); }
+.markets .wrap { display: grid; gap: 48px; }
 .invite { border-radius: 40px; background: var(--orange); color: #1F1100; padding: clamp(28px, 6vw, 72px); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(20px, 5vw, 56px); align-items: center; }
 .invite .tile { width: clamp(96px, 16vw, 168px); height: clamp(96px, 16vw, 168px); background: #2A2C30; box-shadow: 0 24px 40px -20px rgba(0, 0, 0, .5); }
 .invite h2 { font-family: var(--f-display); font-weight: 800; font-size: clamp(32px, 5.6vw, 68px); line-height: 1; letter-spacing: -.03em; text-wrap: balance; }
@@ -365,7 +369,7 @@ footer nav a:hover { color: var(--orange-soft); text-decoration: underline; }
   .step { min-height: 48vh; }
   .stats { grid-template-columns: minmax(0, 1fr); }
   .stat, .stat + .stat { padding: 22px 0; border-left: 0; border-bottom: 1px solid var(--line); }
-  .pillars { grid-template-columns: minmax(0, 1fr); }
+  .pillars, .pillars.two { grid-template-columns: minmax(0, 1fr); }
   .invite { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -532,6 +536,32 @@ footer nav a:hover { color: var(--orange-soft); text-decoration: underline; }
     </div>
   </section>
 
+  <!-- para quem: famílias hoje, bancos e cooperativas em seguida -->
+  <section class="markets" id="para-quem" aria-labelledby="h-markets">
+    <div class="wrap">
+      <div style="display:grid;gap:18px">
+        <p class="eyebrow">Para famílias e para bancos</p>
+        <h2 class="big" id="h-markets">O banco vê a transferência. O Sina vê o golpe que levou a ela.</h2>
+        <p class="lead">O golpe por mensagem quase sempre termina num Pix. A pessoa vê a conversa, a família só fica sabendo depois e o banco só enxerga a transferência. O Sina junta essas pontas de dois jeitos.</p>
+      </div>
+      <div class="pillars two">
+        <div class="pillar">
+          <span class="who">Para famílias · disponível na demo</span>
+          <h3>O app que protege quem você ama</h3>
+          <p>Para filhos e netos que querem proteger pais e avós. O Sina confere as mensagens no celular da pessoa protegida e avisa os dois na hora.</p>
+          <ul><li>Aviso grande na tela antes do Pix.</li><li>Notificação para o familiar, com o tipo do golpe e sem dados pessoais.</li><li>Aviso quando a proteção fica desligada no celular.</li></ul>
+        </div>
+        <div class="pillar">
+          <span class="who">Para bancos e cooperativas · em construção</span>
+          <h3>Um sinal de risco na hora do Pix</h3>
+          <p>Bancos, cooperativas e fintechs poderão consultar o Sina antes de concluir um Pix: esse cliente recebeu uma mensagem de golpe nas últimas horas?</p>
+          <ol><li>O cliente usa o Sina e autoriza compartilhar o nível de risco com o banco dele.</li><li>Na hora do Pix, o banco consulta o Sina.</li><li>O Sina responde só o risco, o tipo de golpe e quando a mensagem chegou. Nunca o texto nem dados pessoais.</li><li>O banco decide: segurar o Pix, pedir confirmação ou mostrar um aviso.</li></ol>
+        </div>
+      </div>
+      <p class="src">A versão para bancos e cooperativas ainda não está disponível: estamos buscando os primeiros parceiros para um piloto. O banco não lê as mensagens do cliente; quem confere é o app do Sina, com o consentimento da pessoa.</p>
+    </div>
+  </section>
+
   <section class="faq" id="faq" aria-labelledby="h-faq">
     <div class="wrap">
       <div class="faqhead"><p class="eyebrow">Perguntas frequentes</p><h2 class="big" id="h-faq">O que as pessoas perguntam antes de confiar.</h2></div>
@@ -543,7 +573,7 @@ footer nav a:hover { color: var(--orange-soft); text-decoration: underline; }
 <details><summary>Preciso criar conta ou senha?</summary><div><p>Você faz um cadastro rápido com nome, e-mail e telefone. Não existe senha para decorar.</p></div></details>
 <details><summary>Como ligo um familiar à pessoa protegida?</summary><div><p>A pessoa protegida toca em <b>Ligar familiar</b> e aparece um QR code com um código de 8 números. O familiar escaneia ou digita. O código vale uma vez e expira em 10 minutos.</p></div></details>
 <details><summary>O Sina apaga ou bloqueia mensagens?</summary><div><p>Não. Ele só <b>avisa</b>. Não responde, não apaga e não bloqueia ninguém.</p></div></details>
-<details><summary>Precisa de internet?</summary><div><p>Sim, para analisar as mensagens e avisar a família. Se o celular ficar sem sinal por um tempo, o familiar recebe o aviso de proteção desligada.</p></div></details>
+<details><summary>Precisa de internet?</summary><div><p>Golpes claros são avisados na tela mesmo sem internet. Para conferir as outras mensagens e avisar a família, o Sina precisa de internet. Se o celular ficar sem sinal por um tempo, o familiar recebe o aviso de proteção desligada.</p></div></details>
 <details><summary>O que significa “Proteção desligada”?</summary><div><p>O celular da pessoa protegida parou de mandar sinal, então as mensagens não estão sendo conferidas. Veja as causas e como resolver na <a href="ajuda.html#protecao-desligada">página de ajuda</a>.</p></div></details>
 <details><summary>Funciona em iPhone?</summary><div><p>Por enquanto o Sina é só para Android. O app do familiar para iPhone está nos planos; a proteção no próprio iPhone ainda está em estudo, porque o iOS não deixa um app ler as notificações de outros. Enquanto isso, você pode <a href="/demo/">testar a demo</a>.</p></div></details>
 <details><summary>Como excluo minha conta e meus dados?</summary><div><p>Pelos Ajustes do app. O passo a passo está em <a href="excluir-conta.html">Excluir conta e dados</a>. Se precisar de ajuda com qualquer outra coisa, fale com o <a href="suporte.html">suporte</a>.</p></div></details>
