@@ -33,3 +33,5 @@ sina:
   device-token-pepper: ${DEVICE_TOKEN_PEPPER:}
   cors-origins: ${CORS_ORIGINS:https://joaohenriquedev.github.io}
   public-base-url: ${PUBLIC_BASE_URL:https://sinaapimobile.sina.ia.br}
+  # Para onde vão os pedidos do formulário "Quero testar" do site. Vazio: o formulário responde 503.
+  interest-inbox: ${INTEREST_INBOX:}

@@ -8,6 +8,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 
 import java.net.http.HttpClient;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -35,16 +36,25 @@ public class EmailSender {
     }
 
     public void send(String idempotencyKey, String to, EmailContent content) {
+        send(idempotencyKey, to, content, null);
+    }
+
+    /** {@code replyTo} faz o "Responder" do e-mail ir direto para essa pessoa. */
+    public void send(String idempotencyKey, String to, EmailContent content, String replyTo) {
+        Map<String, Object> body = new HashMap<>(Map.of(
+                "from", sender(),
+                "to", List.of(to),
+                "subject", content.subject(),
+                "html", content.html(),
+                "text", content.text()));
+        if (replyTo != null) {
+            body.put("reply_to", replyTo);
+        }
         http.post()
                 .uri("/emails")
                 .header("Idempotency-Key", idempotencyKey)
                 .contentType(MediaType.APPLICATION_JSON)
-                .body(Map.of(
-                        "from", sender(),
-                        "to", List.of(to),
-                        "subject", content.subject(),
-                        "html", content.html(),
-                        "text", content.text()))
+                .body(body)
                 .retrieve()
                 .toBodilessEntity();
     }
