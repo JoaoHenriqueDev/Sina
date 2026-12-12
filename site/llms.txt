@@ -1,0 +1,44 @@
+# Sina
+
+> Sina é um app para Android que confere as mensagens de SMS e WhatsApp de quem você quer proteger, como pais e avós. Se for golpe, mostra um aviso grande na tela e avisa a família na hora, antes de alguém fazer um Pix. Os dados pessoais nunca saem do celular.
+
+Finalista do Hack Brasil 2026, trilha Cibersegurança. Código aberto (licença MIT): https://github.com/JoaoHenriqueDev/Sina
+
+## Para quem é
+
+- A pessoa protegida: quem recebe as mensagens, em geral pais e avós, com um celular Android.
+- O familiar: quem quer ser avisado se chegar um golpe. Os dois celulares são ligados por um código de 8 números, que vale uma vez e expira em 10 minutos.
+
+## Como funciona
+
+1. Chega a mensagem. Pode ser SMS ou WhatsApp. O Sina lê as notificações do celular da pessoa protegida.
+2. Os dados pessoais saem de cena. Nomes, telefones, valores e códigos viram marcadores no próprio aparelho. Só o texto anônimo é analisado.
+3. O Sina decide: golpe, suspeita ou mensagem normal. Se for golpe, a pessoa vê um aviso grande, com letra grande e o que fazer.
+4. Quem você ama fica sabendo. Em caso de golpe, o familiar recebe a notificação na hora, com o tipo do golpe e um trecho sem dados pessoais. Suspeitas não geram notificação: aparecem só no histórico do app do familiar.
+
+O Sina só avisa. Não responde, não apaga e não bloqueia mensagens.
+
+## Privacidade
+
+- O que é guardado: o cadastro (nome, e-mail e telefone), o vínculo com a família, o texto anonimizado e o resultado da análise. Nada de nomes, números, valores ou códigos.
+- O texto anonimizado é analisado por um modelo da OpenAI, configurado para não armazenar as conversas. As notificações passam pelo Firebase (Google) e os e-mails pelo Resend.
+- Não existe senha. A conta e os dados podem ser excluídos pelo app ou por e-mail.
+
+## Resultados de teste
+
+Avaliação com 100 mensagens fictícias (50 golpes, 40 legítimas e 10 ambíguas): 50 de 50 golpes reconhecidos, a família avisada em 47; 1 de 40 mensagens legítimas marcada por engano, sem nenhum alarme falso para a família. Em 50 tentativas de enganar a IA com ordens escondidas na mensagem, nenhuma deu certo. São testes com mensagens fictícias, não com usuários reais.
+
+## Páginas
+
+- [Demonstração interativa](https://sina.ia.br/demo/): os dois celulares lado a lado, ligados à API real.
+- [Ajuda](https://sina.ia.br/ajuda.html)
+- [Política de privacidade](https://sina.ia.br/privacidade.html)
+- [Termos de uso](https://sina.ia.br/termos.html)
+- [Suporte](https://sina.ia.br/suporte.html)
+- [Excluir conta e dados](https://sina.ia.br/excluir-conta.html)
+
+## Perguntas frequentes
+
+- Funciona em iPhone? Por enquanto só Android. O app do familiar para iPhone está nos planos; a proteção no próprio iPhone ainda está em estudo, porque o iOS não deixa um app ler as notificações de outros.
+- Precisa de internet? Sim, para analisar as mensagens e avisar a família. Se o celular ficar sem sinal por um tempo, o familiar recebe o aviso de proteção desligada.
+- Meu familiar vê as minhas mensagens? Não. Ele só recebe o tipo do golpe, um resumo e um trecho sem dados pessoais.
