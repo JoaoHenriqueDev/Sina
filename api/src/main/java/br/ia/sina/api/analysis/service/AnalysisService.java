@@ -80,13 +80,15 @@ public class AnalysisService {
         Result result = cached(cacheKey)
                 .map(v -> new Result(v, Engine.CACHE, true))
                 .orElseGet(() -> fresh(cacheKey, request, signals));
-        LlmVerdict v = result.verdict();
+        LlmVerdict v = withLocalFloor(result.verdict(), request);
+        // Com alerta do celular sempre há o que gravar, mesmo se o LLM falhou e não havia sinais.
+        boolean persist = result.persist() || (request.localVerdict() != null && request.localVerdict() != Verdict.SAFE);
         String scamType = v.scamType() == ScamType.NONE ? null : v.scamType().name();
         log.info("Análise concluída: source={} messageCount={} context={} signals={} engine={} verdict={} scamType={} confidence={}",
                 request.source(), request.messageCount(), request.contextOrNull() != null, signals, result.engine(),
                 v.verdict(), v.scamType(), v.confidence());
 
-        if (v.verdict() == Verdict.SAFE || !result.persist()) {
+        if (v.verdict() == Verdict.SAFE || !persist) {
             return new AnalyzeResponse(v.verdict(), scamType, v.confidence(), v.elderlyMessage(), result.engine(), null, false);
         }
         boolean shouldNotify = v.verdict() == Verdict.SCAM && v.confidence() >= NOTIFY_THRESHOLD;
@@ -96,6 +98,32 @@ public class AnalysisService {
         outcome.send().ifPresent(Runnable::run);
         return new AnalyzeResponse(v.verdict(), scamType, v.confidence(), v.elderlyMessage(), result.engine(),
                 outcome.alertId(), outcome.send().isPresent());
+    }
+
+    /**
+     * Invariante: a nuvem só aumenta o alerta. Se o celular já alertou (regra forte), o veredito final é
+     * no mínimo o do celular, mesmo que o LLM tenha dito SAFE (ou tenha sido enganado por injeção no texto).
+     */
+    static LlmVerdict withLocalFloor(LlmVerdict v, AnalyzeRequest request) {
+        Verdict floor = request.localVerdict();
+        if (floor == null || floor == Verdict.SAFE || severity(v.verdict()) >= severity(floor)) {
+            return v;
+        }
+        List<String> rules = request.localRules() == null ? List.of() : request.localRules();
+        boolean scam = floor == Verdict.SCAM;
+        return new LlmVerdict(floor, v.scamType() == ScamType.NONE ? ScamType.OTHER : v.scamType(), scam ? 0.85 : 0.6,
+                scam ? "Isto parece golpe. Não faça Pix, não passe códigos nem senhas. Ligue para alguém de confiança no número de sempre."
+                        : "Pode ser golpe. Não clique em links, não faça Pix e não passe códigos antes de confirmar com alguém de confiança.",
+                "O celular detectou sinais fortes de golpe" + (rules.isEmpty() ? "" : " (" + String.join(", ", rules) + ")")
+                        + ". A análise na nuvem não confirmou; por segurança, o alerta foi mantido.");
+    }
+
+    private static int severity(Verdict v) {
+        return switch (v) {
+            case SAFE -> 0;
+            case SUSPICIOUS -> 1;
+            case SCAM -> 2;
+        };
     }
 
     private Outcome persist(UUID protectedId, String hash, AnalyzeRequest request, LlmVerdict v, String scamType,
