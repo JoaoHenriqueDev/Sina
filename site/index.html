@@ -10,6 +10,114 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Sina",
+  "operatingSystem": "Android",
+  "applicationCategory": "SecurityApplication",
+  "description": "Sina é um app Android que detecta golpes em mensagens de SMS e WhatsApp, avisa a pessoa na hora e notifica a família, sem guardar dados pessoais.",
+  "url": "https://sina.ia.br/",
+  "inLanguage": "pt-BR"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "O Sina lê as minhas mensagens?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Ele lê o texto das notificações de SMS e WhatsApp do celular, e só isso. Antes de qualquer envio, nomes, telefones, valores e códigos são trocados por marcadores no próprio aparelho."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O que o Sina guarda sobre mim?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Seu cadastro (nome, e-mail e telefone), o vínculo com a família, o texto anonimizado e o resultado da análise. Nada de nomes, números, valores ou códigos. Tudo está explicado na Política de privacidade."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Meu familiar vê as minhas mensagens?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. Em caso de golpe, ele recebe uma notificação com o tipo, um resumo e um trecho sem dados pessoais. Avisos de simples suspeita não geram notificação: aparecem só no histórico do app dele, também sem dados pessoais."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "A inteligência artificial fica com os meus textos?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O texto anonimizado é analisado por um modelo da OpenAI, configurado para não armazenar as conversas. As notificações push passam pelo Firebase, do Google, e os e-mails pelo Resend."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Preciso criar conta ou senha?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Você faz um cadastro rápido com nome, e-mail e telefone. Não existe senha para decorar."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Como ligo um familiar à pessoa protegida?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "A pessoa protegida toca em Ligar familiar e aparece um QR code com um código de 8 números. O familiar escaneia ou digita. O código vale uma vez e expira em 10 minutos."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O Sina apaga ou bloqueia mensagens?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. Ele só avisa. Não responde, não apaga e não bloqueia ninguém."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Precisa de internet?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim, para analisar as mensagens e avisar a família. Se o celular ficar sem sinal por um tempo, o familiar recebe o aviso de proteção desligada."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O que significa “Proteção desligada”?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O celular da pessoa protegida parou de mandar sinal, então as mensagens não estão sendo conferidas. Veja as causas e como resolver na página de ajuda."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Funciona em iPhone?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Por enquanto o Sina é só para Android. O app do familiar para iPhone está nos planos; a proteção no próprio iPhone ainda está em estudo, porque o iOS não deixa um app ler as notificações de outros. Enquanto isso, você pode testar a demo."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Como excluo minha conta e meus dados?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Pelo app ou por e-mail, em Excluir conta e dados. Se precisar de ajuda com qualquer outra coisa, fale com o suporte."
+    }
+   }
+  ]
+ }
+]
+</script>
 </head><body>
 <style>
 /* Conceito: a página começa como o próprio golpe (uma mensagem falsa de "filho com número novo") e vira a demonstração do Sina.
