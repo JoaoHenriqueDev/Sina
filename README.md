@@ -61,6 +61,18 @@ O app envia junto o veredito do celular (`localVerdict`) e os IDs das regras (`l
 
 O modo em que mensagens normais ficam no celular vem desligado: o filtro sozinho ainda deixa passar golpes novos, então hoje ele serve para dar o alerta mais cedo, não para decidir sozinho.
 
+### Como atualizar a detecção
+
+Golpes mudam rápido. Por isso a decisão final fica na nuvem: a IA da API reconhece golpes novos sem precisar de uma versão nova do app, e o prompt e o modelo mudam com um deploy da API ([`OpenAiClient.java`](api/src/main/java/br/ia/sina/api/analysis/openai/OpenAiClient.java) e a variável `OPENAI_MODEL`). As regras e o filtro do celular servem para avisar mais cedo e sem internet, e são atualizados assim:
+
+1. **Nova regra:** entra em [`ScamRules.kt`](app/app/src/main/java/br/ia/sina/protection/ScamRules.kt) com um ID e um caso em `ScamRulesTest.kt`. Para ser forte, ela não pode disparar em nenhuma mensagem normal do corpus: `SINA_CORPUS=<caminho>/corpus_regras.jsonl ./gradlew testDebugUnitTest` roda o `ScamRulesCorpusTest`. Se disparar, ela entra como fraca.
+2. **Novo site oficial ou marca imitada:** entra na lista de [`DomainCheck.kt`](app/app/src/main/java/br/ia/sina/protection/DomainCheck.kt), com um caso em `DomainCheckTest.kt`.
+3. **Demo igual ao app:** a mesma mudança vai para [`docs/demo/sina-local.js`](docs/demo/sina-local.js), copiado depois para `site/demo/` (veja [Demonstração local](#demonstração-local)).
+4. **Filtro com IA:** é treinado fora deste repositório, num pipeline com Docker que gera o corpus sintético, treina, avalia e exporta o `filter-model.json`. O corpus não fica no repositório porque é gerado. O modelo novo substitui `app/app/src/main/assets/filter-model.json` e `docs/demo/filter-model.json`.
+5. **Conferir:** rodar de novo a [avaliação](#qualidade-da-detecção) com `eval/avaliar.py` e o teste de injeção antes de publicar.
+
+Próximo passo: o app baixar as regras e a lista de sites da API, para atualizar sem publicar uma versão nova na loja.
+
 ## Experimente
 
 A forma mais rápida é a demonstração no navegador: **https://sina.ia.br/demo/**. Ela mostra os dois celulares lado a lado, com todas as telas do app, ligados à API real. Todos os dados são fictícios.
@@ -180,7 +192,7 @@ Requisitos: Docker. Para rodar sem Docker, Java 21 e um PostgreSQL.
    - `OPENAI_API_KEY` e `OPENAI_MODEL`;
    - `DB_POSTGRES`, `DB_USER` e `DB_PASSWORD` do banco;
    - `DEVICE_TOKEN_PEPPER`, um segredo aleatório com pelo menos 32 caracteres;
-   - opcionais: `RESEND_API_KEY` e `MAIL_FROM` para o e-mail, e o JSON da conta de serviço do Firebase em `api/secrets/firebase.json` para as notificações.
+   - opcionais: `RESEND_API_KEY` e `MAIL_FROM` para o e-mail, `INTEREST_INBOX` com o e-mail que recebe o formulário "Quero testar" do site, e o JSON da conta de serviço do Firebase em `api/secrets/firebase.json` para as notificações.
 2. Suba a API e o banco:
    ```bash
    cd api
@@ -262,8 +274,11 @@ Autenticação por `Authorization: Bearer <deviceToken>`. A API guarda só o has
 | `DELETE /v1/pairings/{id}` | ambos | Desfaz a ligação |
 | `POST /v1/analyze` | protegido | Analisa o texto anonimizado de uma mensagem |
 | `GET /v1/alerts` | familiar | Histórico de alertas, paginado |
+| `POST /interesse` | público (site) | Formulário "Quero testar": manda o pedido por e-mail para a equipe, sem salvar no banco |
 
 Erros vêm no formato `{"error": {"code": "...", "message": "..."}}`.
+
+**Limites de uso:** cadastro, pareamento, análise e o formulário têm limites por IP, por aparelho e no total (por exemplo, 5 envios do formulário por IP por hora). Hoje a contagem fica na memória da API ([`WindowLimiter.java`](api/src/main/java/br/ia/sina/api/common/WindowLimiter.java)), o que é correto porque a API roda com uma instância só no Railway. A contagem zera quando a API reinicia. Para rodar mais de uma instância, a contagem precisa ir para um lugar compartilhado, como o PostgreSQL ou um Redis; senão cada instância teria seu próprio limite.
 
 ## Privacidade
 

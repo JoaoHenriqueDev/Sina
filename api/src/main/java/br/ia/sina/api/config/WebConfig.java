@@ -32,6 +32,10 @@ public class WebConfig implements WebMvcConfigurer {
                     .allowedOrigins(corsOrigins)
                     .allowedMethods("GET", "POST", "PUT", "DELETE")
                     .allowedHeaders("Authorization", "Content-Type");
+            registry.addMapping("/interesse")
+                    .allowedOrigins(corsOrigins)
+                    .allowedMethods("POST")
+                    .allowedHeaders("Content-Type");
         }
     }
 

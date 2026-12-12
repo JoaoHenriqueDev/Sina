@@ -45,6 +45,10 @@ Avaliação com 100 mensagens fictícias (50 golpes, 40 legítimas e 10 ambígua
 - [Suporte](https://sina.ia.br/suporte.html)
 - [Excluir conta e dados](https://sina.ia.br/excluir-conta.html)
 
+## Quero testar
+
+Para testar o app para Android quando ele sair, ou para conversar sobre um piloto com um banco, cooperativa ou fintech, preencha o formulário em https://sina.ia.br/#testar. A equipe responde por e-mail.
+
 ## Perguntas frequentes
 
 - Funciona em iPhone? Por enquanto só Android. O app do familiar para iPhone está nos planos; a proteção no próprio iPhone ainda está em estudo, porque o iOS não deixa um app ler as notificações de outros.
