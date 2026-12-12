@@ -91,6 +91,12 @@ button.row:hover{background:#F5F4FA}
 .msgcard{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;flex-shrink:0}
 .msgcard small{font-size:12.5px;color:var(--muted);font-weight:500}
 .msgcard p{margin:0;font-size:15px;line-height:22px}
+.decide{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:10px 16px;flex-shrink:0;font-size:13.5px;line-height:20px}
+.decide summary{cursor:pointer;font-weight:500;color:var(--text)}
+.decide ul{margin:8px 0 2px;padding-left:18px;color:var(--muted)}
+.decide b{color:var(--text);font-weight:500}
+.controls{display:flex;gap:10px 22px;justify-content:center;flex-wrap:wrap;margin:-12px 0 22px;font-size:14px;color:var(--page-muted)}
+.controls label{display:flex;gap:8px;align-items:center;cursor:pointer}
 .excerpt{background:var(--selected);border-radius:16px;padding:14px 16px;font-size:14.5px;line-height:21px}
 .info{display:flex;justify-content:space-between;gap:12px;padding:13px 16px;font-size:14.5px}
 .info+.info{border-top:1px solid var(--border)}
@@ -195,6 +201,10 @@ button.set-i:hover{background:rgba(0,0,0,.03)}
     <li><b>2. Ligue o familiar</b>Na pessoa protegida, toque em Ligar familiar. No familiar, digite o código de 8 números.</li>
     <li><b>3. Simule um golpe</b>Toque em Simular golpe e veja o aviso nos dois celulares.</li>
   </ol>
+  <div class="controls">
+    <label><input type="checkbox" id="ctl-airplane">Modo avião no celular protegido (sem internet)</label>
+    <label><input type="checkbox" id="ctl-fica">Filtro inteligente: mensagem normal fica no celular</label>
+  </div>
   <div class="tabs" role="tablist">
     <button role="tab" aria-selected="true" data-col="p">Pessoa protegida</button>
     <button role="tab" aria-selected="false" data-col="g">Familiar</button>
@@ -203,8 +213,9 @@ button.set-i:hover{background:rgba(0,0,0,.03)}
     <section class="col active" id="col-p"><h2>Pessoa protegida</h2><div class="phone"><div class="screen" id="phone-p"></div></div></section>
     <section class="col" id="col-g"><h2>Familiar</h2><div class="phone"><div class="screen" id="phone-g"></div></div></section>
   </div>
-  <p class="footer">No app, a mensagem chega pela notificação do SMS ou do WhatsApp; aqui o botão Simular golpe faz essa chegada. Antes do envio, nomes, valores, números e links são trocados por marcadores, como no app.<br>As permissões do Android são simuladas. Ao desligar o acesso às notificações, o familiar vê a proteção desligada na hora; no app, isso aparece após 30 minutos sem sinal.<br><a href="https://github.com/JoaoHenriqueDev/Sina">Código no GitHub</a></p>
+  <p class="footer">No app, a mensagem chega pela notificação do SMS ou do WhatsApp; aqui o botão Simular golpe faz essa chegada. Antes do envio, nomes, valores, números e links são trocados por marcadores, como no app.<br>As regras e a IA do celular rodam aqui no navegador, com o mesmo modelo do app: golpe claro gera alerta na hora, antes da nuvem responder. Marque Modo avião para ver o alerta sem internet. Toque em Como o Sina decidiu, no aviso, para ver as regras e a nota da IA.<br>As permissões do Android são simuladas. Ao desligar o acesso às notificações, o familiar vê a proteção desligada na hora; no app, isso aparece após 30 minutos sem sinal.<br><a href="https://github.com/JoaoHenriqueDev/Sina">Código no GitHub</a></p>
 </main>
+<script src="sina-local.js"></script>
 <script>
 const API = (new URLSearchParams(location.search).get('api') || 'https://sinaapimobile.sina.ia.br').replace(/\/$/, '');
 const PRIVACY_URL = 'https://sina.ia.br/privacidade';
@@ -357,6 +368,22 @@ async function api(token, method, path, body) {
 }
 
 const DEMO = {inactiveSince: null, protectedId: null};
+const LOCAL = {f: null};
+if (typeof SinaLocal !== 'undefined') fetch('filter-model.json').then(r => r.json()).then(m => { LOCAL.f = SinaLocal.filtro(m); }).catch(() => {});
+const grau = v => v === 'SCAM' ? 2 : v === 'SUSPICIOUS' ? 1 : 0;
+const IA_TXT = {GOLPE: 'golpe', INCERTO: 'incerta, a nuvem decide', SEGURO: 'mensagem normal'};
+const NUVEM_TXT = {ESPERANDO: 'conferindo…', OFFLINE: 'sem internet, não consultada', ERRO: 'não respondeu', SCAM: 'golpe', SUSPICIOUS: 'suspeita', SAFE: 'mensagem normal'};
+function decisaoHtml(a) {
+  const d = a.decisao;
+  if (!d) return '';
+  const caminho = d.acao === 'ALERTA_E_NUVEM' ? 'alerta na hora, no próprio celular (regra forte e IA do celular concordaram)'
+    : a.nuvem === 'OFFLINE' || a.nuvem === 'ERRO' ? 'sem resposta da nuvem: alerta de reserva pela regra forte' : 'a nuvem decidiu';
+  const manteve = a.nuvem === 'SAFE' && grau(a.verdict) > 0 ? ' (o alerta do celular foi mantido: a nuvem só pode aumentar o alerta)' : '';
+  const regras = d.regras.length ? d.regras.map(r => `<li><b>${r.forca === 'FORTE' ? 'Forte' : 'Fraca'}</b> · ${esc(r.id)}: ${esc(r.motivo)}</li>`).join('') : '<li>Nenhuma regra disparou</li>';
+  return `<details class="decide"><summary>Como o Sina decidiu</summary><ul><li><b>Caminho:</b> ${caminho}</li>
+    <li><b>IA do celular:</b> ${IA_TXT[d.ia]}${d.risco == null ? '' : ` (nota ${Math.round(d.risco * 100)}%)`}</li>
+    <li><b>Nuvem:</b> ${NUVEM_TXT[a.nuvem] || '-'}${manteve}</li></ul><ul>${regras}</ul></details>`;
+}
 const visible = () => !document.hidden;
 
 function Phone(el) {
@@ -553,7 +580,7 @@ function commonScreens(app, {roleKey, afterRole}) {
 const P = makeApp('PROTECTED', document.getElementById('phone-p'));
 Object.assign(P, {
   token: null, deviceId: null, profile: null, notificationsOn: true, listenerOn: false, batteryIgnored: false,
-  guardians: [], alerts: [], pairCode: null, scamIndex: 0, normalIndex: 0, busy: false,
+  guardians: [], alerts: [], pairCode: null, scamIndex: 0, normalIndex: 0, busy: false, airplane: false, fica: false,
 
   onRegistered() {
     DEMO.protectedId = P.deviceId;
@@ -605,32 +632,93 @@ Object.assign(P, {
     P.busy = true;
     P.go('home');
     P.phone.banner({app: icon('message', '#fff', 18), appBg: msg.source === 'WHATSAPP' ? '#25D366' : '#1A73E8', title: msg.source === 'WHATSAPP' ? 'WhatsApp · agora' : 'Mensagens · agora', head: msg.from, body: msg.text, ms: 2600});
-    try {
-      const a = Anon(msg.text, msg.from);
-      const [r] = await Promise.all([
-        api(P.token, 'POST', '/v1/analyze', {source: msg.source, text: a.text, localSignals: a.signals, receivedAt: new Date().toISOString(), messageCount: 1}),
-        sleep(2600),
-      ]);
+    const a = Anon(msg.text, msg.from);
+    const d = typeof SinaLocal === 'undefined' ? {acao: 'NUVEM', ia: 'INCERTO', risco: null, regras: [], fortes: []}
+      : SinaLocal.analisar(LOCAL.f, a.text, a.signals, P.fica);
+    if (d.acao === 'FICA') {
+      await sleep(2600);
       P.busy = false;
+      P.go('home');
+      P.phone.toast('A IA do celular conferiu: mensagem normal. Nada foi enviado para a nuvem.', 3800);
+      return;
+    }
+    const localAlert = verdict => ({verdict, scamType: d.fortes[0].tipo, source: msg.source, at: Date.now(), guardianNotified: false, decisao: d,
+      elderlyMessage: d.fortes[0].motivo + '. Não faça Pix, não passe códigos nem senhas. Ligue para alguém de confiança no número de sempre.'});
+    // Regra forte + IA do celular: alerta na hora, sem esperar a nuvem. Sem internet, regra forte vira alerta de reserva.
+    const localVerdict = d.acao === 'ALERTA_E_NUVEM' ? 'SCAM' : P.airplane && d.fortes.length ? 'SUSPICIOUS' : null;
+    let alert = null;
+    if (localVerdict) {
+      await sleep(1200);
+      alert = {...localAlert(localVerdict), nuvem: P.airplane ? 'OFFLINE' : 'ESPERANDO'};
+      P.showAlert(alert);
+    }
+    if (P.airplane) {
+      if (!alert) {
+        await sleep(2600);
+        P.go('home');
+        P.phone.toast('Sem internet: a mensagem vai ser conferida quando a conexão voltar.', 3800);
+      }
+      P.busy = false;
+      if (P.screen === 'home') P.refresh();
+      return;
+    }
+    try {
+      const body = {source: msg.source, text: a.text, localSignals: a.signals, receivedAt: new Date().toISOString(), messageCount: 1};
+      if (localVerdict) body.localVerdict = localVerdict;
+      if (d.regras.length) body.localRules = d.regras.map(r => r.id);
+      const [r] = await Promise.all([P.analyze(body), sleep(alert ? 0 : 2600)]);
+      P.busy = false;
+      if (alert) {
+        // A nuvem só aumenta o alerta do celular.
+        if (grau(r.verdict) > grau(alert.verdict)) Object.assign(alert, {verdict: r.verdict, scamType: r.scamType, elderlyMessage: r.elderlyMessage});
+        alert.guardianNotified = alert.guardianNotified || r.guardianNotified;
+        alert.nuvem = r.verdict;
+        P.refresh();
+        P.phone.toast(r.verdict === 'SAFE' ? 'A nuvem não confirmou, mas o alerta do celular foi mantido.' : 'A nuvem confirmou o alerta do celular.', 3400);
+        return;
+      }
       if (r.verdict === 'SAFE') {
         P.go('home');
         P.phone.toast('O Sina conferiu: mensagem normal. Nenhum aviso foi dado.', 3600);
         return;
       }
-      const alert = {...r, source: msg.source, at: Date.now()};
-      P.alerts.unshift(alert);
-      P.go('home');
-      if (P.notificationsOn) {
-        const msgText = (r.elderlyMessage || '').replace(titleFor(r.verdict), '').trim();
-        P.phone.banner({app: sinaApp, appBg: '#2A2C30', title: 'Sina · agora', head: r.verdict === 'SCAM' ? 'Isso é golpe' : 'Cuidado, pode ser golpe', body: msgText, ms: 2200, onClick: () => P.go('alert', alert)});
-      }
-      await sleep(1400);
-      if (P.screen === 'home') P.go('alert', alert);
+      P.showAlert({...r, source: msg.source, at: Date.now(), decisao: d, nuvem: r.verdict});
     } catch (e) {
       P.busy = false;
+      if (alert) {
+        alert.nuvem = 'ERRO';
+        P.refresh();
+        return;
+      }
+      if (d.fortes.length) {
+        P.showAlert({...localAlert('SUSPICIOUS'), nuvem: 'ERRO'});
+        return;
+      }
       P.go('home');
       P.phone.toast(e.code === 'RATE_LIMITED' ? 'Muitas simulações seguidas. Espere um minuto e tente de novo.' : e.message, 4000);
     }
+  },
+
+  /** API antiga recusa os campos novos: tenta de novo sem eles, como se fosse o app antigo. */
+  async analyze(body) {
+    try {
+      return await api(P.token, 'POST', '/v1/analyze', body);
+    } catch (e) {
+      if (e.status !== 400 || !(body.localVerdict || body.localRules)) throw e;
+      const {localVerdict, localRules, ...antigo} = body;
+      return api(P.token, 'POST', '/v1/analyze', antigo);
+    }
+  },
+
+  async showAlert(alert) {
+    P.alerts.unshift(alert);
+    P.go('home');
+    if (P.notificationsOn) {
+      const msgText = (alert.elderlyMessage || '').replace(titleFor(alert.verdict), '').trim();
+      P.phone.banner({app: sinaApp, appBg: '#2A2C30', title: 'Sina · agora', head: alert.verdict === 'SCAM' ? 'Isso é golpe' : 'Cuidado, pode ser golpe', body: msgText, ms: 2200, onClick: () => P.go('alert', alert)});
+    }
+    await sleep(1400);
+    if (P.screen === 'home') P.go('alert', alert);
   },
 
   askListener(then) {
@@ -714,7 +802,7 @@ P.screens = {
     return {
       html: `${topbar('Aviso', true)}<div class="hero" style="padding-top:2px;gap:14px">${verdictBadge(a.verdict, 68, 38)}
           <h1 style="font-size:${scam ? 38 : 34}px;line-height:${scam ? 46 : 42}px">${titleFor(a.verdict)}</h1>${msg ? `<p class="big">${esc(msg)}</p>` : ''}</div>
-        <div class="sheet"><div class="msgcard"><small>${a.source === 'WHATSAPP' ? 'Mensagem do WhatsApp' : 'SMS'} · ${hhmm(a.at)}</small><p>${esc(DESC[a.scamType] || 'Mensagem com sinais de golpe.')}</p></div>
+        <div class="sheet"><div class="msgcard"><small>${a.source === 'WHATSAPP' ? 'Mensagem do WhatsApp' : 'SMS'} · ${hhmm(a.at)}</small><p>${esc(DESC[a.scamType] || 'Mensagem com sinais de golpe.')}</p></div>${decisaoHtml(a)}
           ${told}${scam ? '' : '<div class="empty" style="font-size:14px">Seu familiar não é notificado de suspeitas. O aviso aparece só no histórico dele.</div>'}
           <span class="grow"></span>
           <button class="btn" data-done>${scam ? 'Entendi, não vou pagar' : 'Entendi'}</button>
@@ -1076,6 +1164,8 @@ G.screens = {
 
 P.go('splash');
 G.go('splash');
+document.getElementById('ctl-airplane').addEventListener('change', e => { P.airplane = e.target.checked; });
+document.getElementById('ctl-fica').addEventListener('change', e => { P.fica = e.target.checked; });
 
 document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
   document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-selected', x === b));
