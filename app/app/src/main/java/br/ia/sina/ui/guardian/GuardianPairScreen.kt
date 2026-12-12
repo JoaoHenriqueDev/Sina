@@ -76,7 +76,7 @@ fun GuardianPairScreen(onBack: (() -> Unit)?, onPaired: () -> Unit) {
     LaunchedEffect(Unit) { if (!cameraGranted) cameraPermission.launch(Manifest.permission.CAMERA) }
 
     fun redeem(value: String) {
-        if (submitting || paired != null || value.length != 6) return
+        if (submitting || paired != null || value.length != 8) return
         submitting = true
         error = null
         scope.launch {

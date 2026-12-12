@@ -119,7 +119,7 @@ private fun AlertContent(alert: LocalAlert, onDone: () -> Unit, onAskHelp: () ->
                 Pill(notified!!, SinaColors.SafeContainer, SinaColors.OnSafeContainer, icon = LineIcons.Check)
             }
             if (!scam) {
-                Text("Avisos de suspeita não são enviados ao seu familiar.", style = SinaText.body(14, 20), color = SinaColors.TextSecondary)
+                Text("Seu familiar não é notificado de suspeitas. O aviso aparece só no histórico dele.", style = SinaText.body(14, 20), color = SinaColors.TextSecondary)
             }
             PushDown()
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {

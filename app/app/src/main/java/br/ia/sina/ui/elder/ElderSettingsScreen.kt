@@ -1,6 +1,14 @@
 package br.ia.sina.ui.elder
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.ui.Modifier
+import br.ia.sina.filter.LocalFilter
+import br.ia.sina.protection.DecisionPolicy
+import br.ia.sina.protection.ScamRules
+import br.ia.sina.protection.SmartFilter
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -50,10 +58,14 @@ fun ElderSettingsScreen(onBack: () -> Unit, onLinkGuardian: () -> Unit, onAccoun
     var batteryIgnored by remember { mutableStateOf(BatteryStatus.isIgnoringOptimizations(context)) }
     var confirm by remember { mutableStateOf<PairingItem?>(null) }
     var unlinkError by remember { mutableStateOf(false) }
+    var filtroAtivo by remember { mutableStateOf(SmartFilter.modo(context) == LocalFilter.Modo.ATIVO) }
+    var filtroStats by remember { mutableStateOf(SmartFilter.estatisticas(context)) }
+    var testandoFiltro by remember { mutableStateOf(false) }
 
     LifecycleResumeEffect(reload) {
         listenerOn = ListenerStatus.isEnabled(context)
         batteryIgnored = BatteryStatus.isIgnoringOptimizations(context)
+        filtroStats = SmartFilter.estatisticas(context)
         val job = scope.launch {
             runCatching { c.devices.pairings() }
                 .onSuccess { pairings = it; loadFailed = false }
@@ -80,6 +92,15 @@ fun ElderSettingsScreen(onBack: () -> Unit, onLinkGuardian: () -> Unit, onAccoun
             SettingsHeader("Proteção")
             SettingsSwitch("Acesso às notificações", "Necessário para o Sina funcionar", listenerOn) { openNotificationAccessSettings(context) }
             SettingsSwitch("Ignorar otimização de bateria", "Evita que o Android feche o Sina", batteryIgnored) { BatteryStatus.requestIgnore(context) }
+            SettingsSwitch(
+                "Filtro inteligente no celular",
+                if (filtroAtivo) "${filtroStats.retidos} de ${filtroStats.total} conversas ficaram no celular" else "Desligado: todas as mensagens vão para a análise",
+                filtroAtivo,
+            ) {
+                filtroAtivo = !filtroAtivo
+                SmartFilter.setModo(context, if (filtroAtivo) LocalFilter.Modo.ATIVO else LocalFilter.Modo.DESLIGADO)
+            }
+            SettingsItem("Testar o filtro", "Digite uma mensagem e veja a decisão", onClick = { testandoFiltro = true })
             SettingsDivider()
             SettingsItem("Política de privacidade", onClick = { uriHandler.openUri(PRIVACY_POLICY_URL) })
             SettingsItem("Versão", BuildConfig.VERSION_NAME)
@@ -107,6 +128,7 @@ fun ElderSettingsScreen(onBack: () -> Unit, onLinkGuardian: () -> Unit, onAccoun
             dismissButton = { TextButton(onClick = { confirm = null }) { Text("Cancelar", color = SinaColors.TextPrimary) } },
         )
     }
+    if (testandoFiltro) FilterTestDialog(onDismiss = { testandoFiltro = false })
     if (unlinkError) {
         AlertDialog(
             onDismissRequest = { unlinkError = false },
@@ -122,4 +144,33 @@ private fun pairedSince(createdAt: String?): String? = createdAt?.let {
         java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy")
             .format(java.time.Instant.parse(it).atZone(java.time.ZoneId.systemDefault()))
     }.getOrNull()
+}
+
+@Composable
+private fun FilterTestDialog(onDismiss: () -> Unit) {
+    val context = LocalContext.current
+    var texto by remember { mutableStateOf("") }
+    var resultado by remember { mutableStateOf<String?>(null) }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Testar o filtro") },
+        text = {
+            Column {
+                OutlinedTextField(value = texto, onValueChange = { texto = it; resultado = null }, label = { Text("Mensagem") }, minLines = 3)
+                resultado?.let { Text(it, Modifier.padding(top = 12.dp)) }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = {
+                val d = SmartFilter.classificar(context, texto)
+                resultado = when (d.acao) {
+                    DecisionPolicy.Acao.ALERTA_E_NUVEM -> "ALERTA NA HORA (e análise na nuvem)"
+                    DecisionPolicy.Acao.NUVEM -> "ENVIAR para a análise na nuvem"
+                    DecisionPolicy.Acao.FICA -> "FICA no celular"
+                } + "\nIA do celular: ${d.ia}" + (d.risco?.let { " (%.1f%%)".format(it * 100) } ?: "") +
+                    d.regras.joinToString("") { "\n${if (it.forca == ScamRules.Forca.FORTE) "Regra forte" else "Regra"} ${it.id}: ${it.motivo}" }
+            }) { Text("Testar", color = SinaColors.TextPrimary) }
+        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("Fechar", color = SinaColors.TextPrimary) } },
+    )
 }
