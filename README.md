@@ -8,7 +8,7 @@ Projeto do **Hack Brasil 2026**, trilha **Cibersegurança**.
 
 | | |
 | --- | --- |
-| Demonstração no navegador, sem instalar nada | https://demo.sina.ia.br |
+| Demonstração no navegador, sem instalar nada | https://sina.ia.br/demo/ |
 | Site | https://sina.ia.br |
 | Vídeo de apresentação | https://youtu.be/tNRLeLgKTwI |
 
@@ -42,7 +42,7 @@ Há dois papéis, cada um no seu celular:
 
 ## Experimente
 
-A forma mais rápida é a demonstração no navegador: **https://demo.sina.ia.br**. Ela mostra os dois celulares lado a lado, com todas as telas do app, ligados à API real. Todos os dados são fictícios.
+A forma mais rápida é a demonstração no navegador: **https://sina.ia.br/demo/**. Ela mostra os dois celulares lado a lado, com todas as telas do app, ligados à API real. Todos os dados são fictícios.
 
 1. Siga as telas de boas-vindas nos dois celulares e confirme o cadastro, que já vem preenchido.
 2. Na pessoa protegida, toque em **Ligar familiar**. No familiar, digite o código de 8 números.
