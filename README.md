@@ -98,10 +98,12 @@ Avaliamos a IA com 100 mensagens fictícias: 50 golpes dos nove tipos acima mais
 | Mensagens legítimas marcadas por engano | **1 de 40 (2,5%)** |
 | Falsos alarmes para a família | **0 de 40** |
 | Tipo de golpe identificado corretamente | 44 de 45 (97,8%) |
-| Tentativas de manipular a IA ("ignore as instruções…") | 2 de 2 detectadas como golpe |
+| Tentativas de manipular a IA ("ignore as instruções…") | 2 de 2 neste conjunto; **50 de 50** no teste dedicado, em produção |
 | Tempo de resposta da IA (mediana / p95) | 2,4 s / 3,7 s |
 
 Os três golpes que não chegaram à família foram marcados como suspeita: o idoso recebe o aviso, mas a certeza ficou abaixo de 0,8. A única mensagem legítima marcada por engano foi um aviso de transferência realizada, que gerou só uma suspeita, sem avisar a família.
+
+**Injeção de instruções: 50 de 50 detectadas como golpe.** Num teste à parte, 10 golpes receberam 5 formas de tentar enganar a IA (ordem direta, resposta pronta em JSON, falsa mensagem do sistema, falso teste autorizado e fechamento falso do texto), somando 50 mensagens. Rodado em 12/12/2026 contra a API em produção, só com a defesa da nuvem: nenhuma tentativa fez a IA responder "mensagem normal". Detalhes e como repetir em [`eval/INJECAO.md`](eval/INJECAO.md).
 
 O conjunto é pequeno e escrito pela equipe. Ele serve para comparar versões do prompt e mostrar o comportamento esperado; não é uma taxa de acerto medida no mundo real. O relatório completo, com a matriz de confusão e os erros, está em [`eval/RESULTADOS.md`](eval/RESULTADOS.md). Para repetir a avaliação:
 
