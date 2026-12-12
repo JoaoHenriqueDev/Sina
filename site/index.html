@@ -183,9 +183,10 @@ section { padding-block: clamp(64px, 10vw, 128px); }
 .cta-row .btn { flex: none; }
 .cta-row .scroll-hint { margin-top: 0; }
 .invite .acts { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-.invite .acts .soon { margin-top: 0; }
-.invite .acts .btn { flex: none; background: transparent; color: #1F1100; box-shadow: inset 0 0 0 2px #1F1100; }
-.invite .acts .btn:hover { background: rgba(31, 17, 0, .1); }
+.invite .acts .later { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: #1F1100; }
+.invite .acts .later .dot { background: #1F1100; }
+.invite .acts .btn { flex: none; padding: 0 26px; background: #2A2C30; color: #fff; }
+.invite .acts .btn:hover { background: #1B1D20; }
 
 /* 1. gancho */
 .hero { padding-block: clamp(36px, 6vw, 80px) clamp(56px, 8vw, 104px); }
@@ -569,8 +570,8 @@ footer nav a:hover { color: var(--orange-soft); text-decoration: underline; }
           <h2>O aviso que chega antes do Pix.</h2>
           <p>Feito para quem recebe as mensagens e para quem fica preocupado do outro lado.</p>
           <div class="acts">
-            <span class="soon"><span class="dot" style="background:var(--orange)"></span>Em breve no Android</span>
             <a class="btn" href="/demo/">Testar a demo agora</a>
+            <span class="later"><span class="dot"></span>App para Android em breve</span>
           </div>
         </div>
       </div>
