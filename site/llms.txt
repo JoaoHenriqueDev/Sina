@@ -22,7 +22,7 @@ O Sina só avisa. Não responde, não apaga e não bloqueia mensagens.
 
 - O que é guardado: o cadastro (nome, e-mail e telefone), o vínculo com a família, o texto anonimizado e o resultado da análise. Nada de nomes, números, valores ou códigos.
 - O texto anonimizado é analisado por um modelo da OpenAI, configurado para não armazenar as conversas. As notificações passam pelo Firebase (Google) e os e-mails pelo Resend.
-- Não existe senha. A conta e os dados podem ser excluídos pelo app ou por e-mail.
+- Não existe senha. A conta e os dados podem ser excluídos pelos Ajustes do app.
 
 ## Resultados de teste
 
