@@ -28,10 +28,11 @@ O Sina fica no celular da pessoa protegida e confere cada notificação de SMS e
 
 1. **A mensagem chega.** O app lê só o texto que aparece na notificação. Ele não abre conversas e não usa a API do WhatsApp.
 2. **Os dados pessoais saem de cena, no próprio celular.** O nome de quem mandou, telefones, CPF, e-mails, valores, links e códigos viram marcadores como `[NOME]`, `[VALOR]` e `[TELEFONE]` antes de qualquer envio.
-3. **A inteligência artificial decide.** A API envia o texto anonimizado para análise e recebe um veredito: golpe, suspeita ou mensagem normal, com o tipo de golpe e a certeza.
-4. **A pessoa é avisada.** Se for golpe, aparece um aviso grande, em linguagem simples, dizendo o que fazer: "Não faça o Pix. Ligue para seu familiar no número de sempre."
-5. **A família fica sabendo.** O familiar ligado recebe uma notificação e um e-mail com o tipo do golpe, um resumo e um trecho sem dados pessoais, e pode ligar para a pessoa com um toque.
-6. **A proteção é vigiada.** Se o celular da pessoa protegida parar de mandar sinal por 30 minutos, por exemplo porque o acesso às notificações foi desligado, o familiar é avisado.
+3. **O celular confere primeiro.** Regras com ID e um filtro com IA rodam no próprio aparelho. Se uma regra forte e o filtro concordam que é golpe, o aviso aparece na hora, mesmo sem internet (veja [Proteção no próprio celular](#proteção-no-próprio-celular)).
+4. **A inteligência artificial na nuvem confirma.** O texto anonimizado vai para a API, que devolve o veredito: golpe, suspeita ou mensagem normal, com o tipo de golpe e a certeza. A nuvem só pode aumentar o alerta do celular, nunca baixar.
+5. **A pessoa é avisada.** Se for golpe, aparece um aviso grande, em linguagem simples, dizendo o que fazer: "Não faça o Pix. Ligue para seu familiar no número de sempre."
+6. **A família fica sabendo.** O familiar ligado recebe uma notificação e um e-mail com o tipo do golpe, um resumo e um trecho sem dados pessoais, e pode ligar para a pessoa com um toque.
+7. **A proteção é vigiada.** Se o celular da pessoa protegida parar de mandar sinal por 30 minutos, por exemplo porque o acesso às notificações foi desligado, o familiar é avisado.
 
 Há dois papéis, cada um no seu celular:
 
@@ -39,6 +40,26 @@ Há dois papéis, cada um no seu celular:
 - **Familiar:** faz o cadastro, digita ou escaneia o código e passa a receber os alertas, o histórico e o estado da proteção.
 
 ![Detalhe do alerta no celular do familiar](docs/img/demo-detalhe.png)
+
+### Proteção no próprio celular
+
+Antes de qualquer envio, o app confere a mensagem já anonimizada com duas peças que rodam no aparelho:
+
+- **Regras com ID** ([`ScamRules.kt`](app/app/src/main/java/br/ia/sina/protection/ScamRules.kt)): 12 regras fortes, como "conta segura", "motoboy busca o cartão", pedido de senha ou de código, número novo pedindo dinheiro e site que imita banco ou governo, e 17 regras fracas. Uma regra só é forte se não dispara em nenhuma das 4.923 mensagens normais do corpus de teste. O detector de site falso ([`DomainCheck.kt`](app/app/src/main/java/br/ia/sina/protection/DomainCheck.kt)) compara o domínio registrável com uma lista de domínios oficiais e procura imitações de marca, como `bradesco-seguranca.com`, `c0rreios.com` e endereços em punycode.
+- **Filtro com IA** ([`LocalFilter.kt`](app/app/src/main/java/br/ia/sina/filter/LocalFilter.kt)): TF-IDF de palavras e trechos de letras com regressão logística, num arquivo de 253 KB (`assets/filter-model.json`).
+
+A política de decisão ([`DecisionPolicy.kt`](app/app/src/main/java/br/ia/sina/protection/DecisionPolicy.kt)):
+
+| Regras no celular | IA do celular | O que acontece |
+| --- | --- | --- |
+| Regra forte | Golpe | Alerta na hora, no próprio celular, e a mensagem vai para a nuvem confirmar |
+| Regra forte | Normal ou incerta | A nuvem decide; sem internet ou se a nuvem falhar, aparece um alerta de suspeita de reserva |
+| Só regras fracas, ou nenhuma | Golpe ou incerta | A nuvem decide |
+| Nenhuma | Normal | A nuvem decide (no modo padrão); com o filtro inteligente ligado, a mensagem fica no celular |
+
+O app envia junto o veredito do celular (`localVerdict`) e os IDs das regras (`localRules`). A API usa esse veredito como piso: a resposta da nuvem pode subir de suspeita para golpe, mas nunca descer. Assim, uma mensagem que tente enganar a IA da nuvem não consegue apagar o alerta que o celular já deu.
+
+O modo em que mensagens normais ficam no celular vem desligado: o filtro sozinho ainda deixa passar golpes novos, então hoje ele serve para dar o alerta mais cedo, não para decidir sozinho.
 
 ## Experimente
 
@@ -118,6 +139,7 @@ python3 eval/avaliar.py --api http://localhost:8081
 ┌────────────────────────────┐      ┌──────────────────────────┐      ┌──────────────────────┐
 │ lê a notificação           │      │ cache por hash (7 dias)  │      │ notificação (FCM)    │
 │ anonimiza no aparelho      │ ───▶ │ OpenAI ou regras locais  │ ───▶ │ e-mail (Resend)      │
+│ regras + IA no aparelho    │      │ piso: só sobe o alerta   │      │                      │
 │ mostra o aviso             │ ◀─── │ grava o alerta           │      │ histórico e estado   │
 │ manda sinal de vida        │      │ vigia o sinal de vida    │      │ ligar para a pessoa  │
 └────────────────────────────┘      └────────────┬─────────────┘      └──────────────────────┘
@@ -128,12 +150,13 @@ python3 eval/avaliar.py --api http://localhost:8081
 | Camada | Tecnologia |
 | --- | --- |
 | App Android | Kotlin, Jetpack Compose, WorkManager, Retrofit |
+| Filtro no celular | Regras com ID e TF-IDF + regressão logística, exportado em JSON |
 | API | Java 21, Spring Boot 4 |
 | Banco | PostgreSQL 18 com Flyway |
 | Inteligência artificial | OpenAI (Responses API, saída estruturada) |
 | Notificações | Firebase Cloud Messaging |
 | E-mail | Resend |
-| Demonstração | HTML e JavaScript puros, ligados à mesma API |
+| Demonstração | HTML e JavaScript puros, com as mesmas regras e o mesmo filtro do app, ligados à mesma API |
 
 ```
 sina/
