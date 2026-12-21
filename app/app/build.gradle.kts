@@ -7,7 +7,8 @@ plugins {
     alias(libs.plugins.google.services)
 }
 
-val apiBaseUrl: String = providers.gradleProperty("sina.apiBaseUrl").getOrElse("http://10.0.2.2:8081/")
+// -Psina.apiBaseUrl vale para os dois builds; sem ele, o debug usa a API local do emulador e o release usa a produção.
+val apiBaseUrl: String? = providers.gradleProperty("sina.apiBaseUrl").orNull
 val keystoreProps = Properties().apply {
     rootProject.file("keystore.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) }
 }
@@ -25,7 +26,6 @@ android {
         versionCode = 1
         versionName = "0.1.0"
 
-        buildConfigField("String", "API_BASE_URL", "\"$apiBaseUrl\"")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -41,7 +41,11 @@ android {
     }
 
     buildTypes {
+        debug {
+            buildConfigField("String", "API_BASE_URL", "\"${apiBaseUrl ?: "http://10.0.2.2:8081/"}\"")
+        }
         release {
+            buildConfigField("String", "API_BASE_URL", "\"${apiBaseUrl ?: "https://sinaapimobile.sina.ia.br/"}\"")
             signingConfig = signingConfigs.findByName("release")
             optimization {
                 enable = false // Com true, o R8 remove o construtor de WorkDatabase_Impl (WorkManager) e o release fecha ao abrir.
