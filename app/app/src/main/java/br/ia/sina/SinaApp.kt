@@ -13,6 +13,7 @@ import br.ia.sina.data.api.SinaApi
 import br.ia.sina.data.api.createSinaApi
 import br.ia.sina.protection.AlertNotifier
 import br.ia.sina.protection.ProtectionScheduler
+import br.ia.sina.protection.RegrasRemotas
 
 class SinaApp : Application() {
     lateinit var container: AppContainer
@@ -22,6 +23,7 @@ class SinaApp : Application() {
         super.onCreate()
         container = AppContainer(this)
         AlertNotifier.createChannels(this)
+        RegrasRemotas.carregar(this)
         ProtectionScheduler.syncWithRole(this)
     }
 }

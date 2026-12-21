@@ -54,6 +54,13 @@ object DomainCheck {
         "americanas", "shopee", "netflix", "whatsapp", "sabesp",
     )
 
+    /** Marcas baixadas da API (RegrasRemotas): só podem marcar mais sites como imitação, nunca como oficiais. */
+    @Volatile
+    internal var marcasExtras: Set<String> = emptySet()
+
+    @Volatile
+    internal var marcasLongasExtras: Set<String> = emptySet()
+
     private val LINK = Regex("""\[LINK:([^\]\s]+)]""")
 
     fun hosts(textoAnonimizado: String): List<String> = LINK.findAll(textoAnonimizado).map { it.groupValues[1].lowercase() }.toList()
@@ -85,7 +92,7 @@ object DomainCheck {
         val limpo = desfazTroca(rotulo)
         val palavras = limpo.split('-', '_').filter { it.isNotEmpty() } + limpo.replace("-", "").replace("_", "")
         return palavras.any { p ->
-            p in MARCAS || MARCAS_LONGAS.any { m ->
+            p in MARCAS || p in marcasExtras || (MARCAS_LONGAS + marcasLongasExtras).any { m ->
                 p.startsWith(m) || p.endsWith(m) ||
                     // só troca/inserção de letra (mesmo tamanho ou +1): "correio" (sem s) é palavra comum, não imitação
                     (p.length in m.length..m.length + 1 && distancia(p, m) <= if (m.length >= 9) 2 else 1)

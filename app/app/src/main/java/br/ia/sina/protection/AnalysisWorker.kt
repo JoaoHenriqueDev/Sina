@@ -77,7 +77,7 @@ class AnalysisWorker(context: Context, params: WorkerParameters) : CoroutineWork
     private suspend fun reserva(source: MessageSource, receivedAt: Long, localId: String?): Result {
         val fortes = inputData.getStringArray(KEY_STRONG)?.toList().orEmpty()
         if (localId == null && fortes.isNotEmpty()) {
-            val acertos = fortes.mapNotNull { id -> ScamRules.REGRAS.firstOrNull { it.id == id } }
+            val acertos = fortes.mapNotNull { id -> ScamRules.todas().firstOrNull { it.id == id } }
                 .map { ScamRules.Acerto(it.id, it.forca, it.tipo, it.motivo) }
             SmartFilter.alertaLocal(applicationContext, source, receivedAt, Verdict.SUSPICIOUS, acertos)
         }

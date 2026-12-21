@@ -18,7 +18,7 @@ object ScamRules {
     fun avaliar(textoAnonimizado: String, sinais: Collection<LocalSignal> = emptyList()): List<Acerto> {
         val n = LocalFilter.normalize(textoAnonimizado)
         val porSinal = SINAIS.filter { (sinal, _) -> sinal in sinais }.map { it.second }
-        return (porSinal + REGRAS.filter { it.dispara(n, textoAnonimizado) })
+        return (porSinal + todas().filter { it.dispara(n, textoAnonimizado) })
             .distinctBy { it.id }
             .map { Acerto(it.id, it.forca, it.tipo, it.motivo) }
     }
@@ -27,7 +27,7 @@ object ScamRules {
     private val negacao = Regex(NEGACAO)
 
     /** Casa o padrão em algum ponto que NÃO esteja logo depois de "nunca/não..." ("nunca informe sua senha" é aviso legítimo). */
-    private fun semNegacao(padrao: String): (String, String) -> Boolean {
+    internal fun semNegacao(padrao: String): (String, String) -> Boolean {
         val r = Regex(padrao)
         return { n, _ ->
             r.findAll(n).any { m ->
@@ -38,9 +38,9 @@ object ScamRules {
         }
     }
 
-    private fun re(padrao: String): (String, String) -> Boolean = Regex(padrao).let { r -> { n, _ -> r.containsMatchIn(n) } }
+    internal fun re(padrao: String): (String, String) -> Boolean = Regex(padrao).let { r -> { n, _ -> r.containsMatchIn(n) } }
 
-    private fun todos(vararg partes: String): (String, String) -> Boolean {
+    internal fun todos(vararg partes: String): (String, String) -> Boolean {
         val rs = partes.map(::Regex)
         return { n, _ -> rs.all { it.containsMatchIn(n) } }
     }
@@ -56,6 +56,13 @@ object ScamRules {
         LocalSignal.CODE_REQUEST to fraca("F-SINAL-CODIGO", "VERIFICATION_CODE", "Fala de código ou senha", { _, _ -> true }),
         LocalSignal.SHORTENED_LINK to fraca("F-SINAL-ENCURTADO", "PHISHING_LINK", "Link encurtado esconde o site de verdade", { _, _ -> true }),
     )
+
+    /** Regras baixadas da API (RegrasRemotas): só se somam às REGRAS, nunca as substituem. */
+    @Volatile
+    var extras: List<Regra> = emptyList()
+        internal set
+
+    fun todas(): List<Regra> = REGRAS + extras
 
     val REGRAS: List<Regra> = listOf(
         // ---------- FORTES ----------

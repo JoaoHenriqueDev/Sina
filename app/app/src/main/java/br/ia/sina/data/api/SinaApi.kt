@@ -113,6 +113,10 @@ interface SinaApi {
     @POST("v1/pairings")
     suspend fun redeem(@Body body: RedeemRequest): PairingItem
 
+    /** Regras extras para o celular (RegrasRemotas); o corpo vai inteiro para o arquivo local. */
+    @GET("v1/rules")
+    suspend fun rules(): okhttp3.ResponseBody
+
     @GET("v1/pairings")
     suspend fun pairings(): PairingList
 

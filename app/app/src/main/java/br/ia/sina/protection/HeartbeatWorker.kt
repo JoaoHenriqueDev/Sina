@@ -17,6 +17,8 @@ class HeartbeatWorker(context: Context, params: WorkerParameters) : CoroutineWor
         return try {
             c.devices.ensureRegistered()
             c.api.heartbeat(HeartbeatRequest(ListenerStatus.isEnabled(applicationContext)))
+            // Falha ao baixar as regras não refaz o sinal de vida: o app segue com as que já tem.
+            runCatching { RegrasRemotas.atualizar(applicationContext, c.api) }
             Result.success()
         } catch (e: IOException) {
             Result.retry()
