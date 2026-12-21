@@ -32,7 +32,8 @@ O Sina fica no celular da pessoa protegida e confere cada notificação de SMS e
 4. **A inteligência artificial na nuvem confirma.** O texto anonimizado vai para a API, que devolve o veredito: golpe, suspeita ou mensagem normal, com o tipo de golpe e a certeza. A nuvem só pode aumentar o alerta do celular, nunca baixar.
 5. **A pessoa é avisada.** Se for golpe, aparece um aviso grande, em linguagem simples, dizendo o que fazer: "Não faça o Pix. Ligue para seu familiar no número de sempre."
 6. **A família fica sabendo.** O familiar ligado recebe uma notificação e um e-mail com o tipo do golpe, um resumo e um trecho sem dados pessoais, e pode ligar para a pessoa com um toque.
-7. **A proteção é vigiada.** Se o celular da pessoa protegida parar de mandar sinal por 30 minutos, por exemplo porque o acesso às notificações foi desligado, o familiar é avisado.
+7. **Se a pessoa já pagou, o app ajuda.** O botão vermelho "Fiz um Pix e acho que foi golpe" mostra o passo a passo (ligar para o banco e pedir a contestação do Pix, guardar o comprovante, não apagar a conversa, registrar o boletim de ocorrência e trocar senhas) e avisa a família na hora, sem passar pela IA. O app não promete a devolução: quem decide é o banco.
+8. **A proteção é vigiada.** Se o celular da pessoa protegida parar de mandar sinal por 30 minutos, por exemplo porque o acesso às notificações foi desligado, o familiar é avisado.
 
 Há dois papéis, cada um no seu celular:
 
@@ -291,6 +292,7 @@ Autenticação por `Authorization: Bearer <deviceToken>`. A API guarda só o has
 | `DELETE /v1/pairings/{id}` | ambos | Desfaz a ligação |
 | `POST /v1/analyze` | protegido | Analisa o texto anonimizado de uma mensagem |
 | `GET /v1/alerts` | familiar | Histórico de alertas, paginado |
+| `POST /v1/alerts/manual` | protegido | Botão "Fiz um Pix e acho que foi golpe": grava o alerta e avisa a família, sem IA; até 3 por hora |
 | `GET /v1/rules` | ambos | Regras e marcas extras para o celular (veja [Como atualizar a detecção](#como-atualizar-a-detecção)) |
 | `POST /interesse` | público (site) | Formulário "Quero testar": manda o pedido por e-mail para a equipe, sem salvar no banco |
 

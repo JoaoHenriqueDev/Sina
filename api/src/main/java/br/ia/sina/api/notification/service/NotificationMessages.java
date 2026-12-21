@@ -34,7 +34,7 @@ public final class NotificationMessages {
         data.put("scamLabel", category(n.scamType()));
         data.put("confidence", String.valueOf(n.confidence()));
         data.put("familySummary", n.familySummary());
-        data.put("messageExcerpt", n.messageExcerpt());
+        putIfPresent(data, "messageExcerpt", n.messageExcerpt());
         data.put("createdAt", n.createdAt().toString());
         return data;
     }
@@ -50,8 +50,15 @@ public final class NotificationMessages {
 
     public static EmailContent scamEmail(ScamNotification n, String protectedName) {
         Person p = Person.from(protectedName);
+        if (n.source() == Source.MANUAL) {
+            return paidEmail(p, DATE_TIME.format(n.createdAt()));
+        }
         String category = category(n.scamType());
-        String channel = n.source() == Source.WHATSAPP ? "WhatsApp" : "SMS";
+        String channel = switch (n.source()) {
+            case WHATSAPP -> "WhatsApp";
+            case SHARED -> "Sina (a mensagem foi conferida no app)";
+            default -> "SMS";
+        };
         String when = DATE_TIME.format(n.createdAt());
         // Assunto fixo: o nome vem do cadastro e não deve controlar a primeira linha do e-mail.
         String subject = "Alerta Sina: possível golpe contra a pessoa protegida";
@@ -79,6 +86,26 @@ public final class NotificationMessages {
                 </div>
                 """.formatted(html(p.plain()), html(p.by()), channel, when, html(category),
                 html(n.familySummary()), html(n.messageExcerpt()), html(p.plain()));
+        return new EmailContent(subject, html, text);
+    }
+
+    /** A pessoa apertou "Fiz um Pix e acho que foi golpe": não há mensagem, o pedido é ligar já. */
+    private static EmailContent paidEmail(Person p, String when) {
+        String who = Character.toUpperCase(p.plain().charAt(0)) + p.plain().substring(1);
+        String subject = "Sina: a pessoa protegida acha que caiu num golpe";
+        String text = """
+                %s avisou pelo Sina, em %s, que fez um Pix e acha que foi golpe.
+
+                Ligue agora no número de sempre. O mais urgente é ligar para o banco pelo número do app ou do cartão e pedir a contestação do Pix por golpe: quanto antes, maior a chance de bloquear o dinheiro. O Sina mostrou na tela o passo a passo (guardar o comprovante, não apagar a conversa, registrar o boletim de ocorrência e trocar senhas).
+                """.formatted(who, when);
+        String html = """
+                <div style="font-family:Arial,sans-serif;font-size:16px;line-height:1.5;color:#1a1a1a;max-width:560px">
+                <h2 style="color:#b3261e;margin:0 0 12px">%s acha que caiu num golpe</h2>
+                <p>%s avisou pelo Sina, em %s, que fez um Pix e acha que foi golpe.</p>
+                <p><strong>Ligue agora no número de sempre.</strong> O mais urgente é ligar para o banco pelo número do app ou do cartão e pedir a contestação do Pix por golpe: quanto antes, maior a chance de bloquear o dinheiro.</p>
+                <p>O Sina mostrou na tela o passo a passo: guardar o comprovante, não apagar a conversa, registrar o boletim de ocorrência e trocar senhas.</p>
+                </div>
+                """.formatted(html(who), html(who), when);
         return new EmailContent(subject, html, text);
     }
 
@@ -120,6 +147,7 @@ public final class NotificationMessages {
             case "FAKE_INVESTMENT" -> "Investimento falso";
             case "FALSE_BENEFIT" -> "Falso benefício";
             case "CLONED_ACCOUNT" -> "Conta clonada";
+            case "PIX_JA_FEITO" -> "Pix já feito";
             default -> "Golpe";
         };
     }

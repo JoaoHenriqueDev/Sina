@@ -47,7 +47,7 @@ private sealed interface AlertLoad {
 }
 
 @Composable
-fun AlertScreen(alertId: String, onDone: () -> Unit, onAskHelp: () -> Unit) {
+fun AlertScreen(alertId: String, onDone: () -> Unit, onAskHelp: () -> Unit, onPaid: () -> Unit) {
     val context = LocalContext.current
     val load by produceState<AlertLoad>(AlertLoad.Loading, alertId) {
         value = context.container.alerts.get(alertId)?.let { AlertLoad.Ready(it) } ?: AlertLoad.Missing
@@ -63,7 +63,7 @@ fun AlertScreen(alertId: String, onDone: () -> Unit, onAskHelp: () -> Unit) {
                 DarkButton("Voltar ao início", onClick = onDone, modifier = Modifier.fillMaxWidth())
             }
         }
-        is AlertLoad.Ready -> AlertContent(l.alert, onDone, onAskHelp, openContacts = {
+        is AlertLoad.Ready -> AlertContent(l.alert, onDone, onAskHelp, onPaid, openContacts = {
             runCatching {
                 context.startActivity(Intent(Intent.ACTION_VIEW, ContactsContract.Contacts.CONTENT_URI).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
             }
@@ -72,7 +72,7 @@ fun AlertScreen(alertId: String, onDone: () -> Unit, onAskHelp: () -> Unit) {
 }
 
 @Composable
-private fun AlertContent(alert: LocalAlert, onDone: () -> Unit, onAskHelp: () -> Unit, openContacts: () -> Unit) {
+private fun AlertContent(alert: LocalAlert, onDone: () -> Unit, onAskHelp: () -> Unit, onPaid: () -> Unit, openContacts: () -> Unit) {
     val context = LocalContext.current
     val scam = alert.verdict == Verdict.SCAM
     val title = verdictTitle(alert.verdict)
@@ -92,7 +92,11 @@ private fun AlertContent(alert: LocalAlert, onDone: () -> Unit, onAskHelp: () ->
             }
         }
     }
-    val sourceLine = if (alert.source == MessageSource.SMS) "SMS" else "Mensagem do ${alert.source.label}"
+    val sourceLine = when (alert.source) {
+        MessageSource.SMS -> "SMS"
+        MessageSource.WHATSAPP -> "Mensagem do ${alert.source.label}"
+        MessageSource.MANUAL, MessageSource.SHARED -> alert.source.label
+    }
     DarkPage {
         TopBar("Aviso", onDone, close = true)
         Column(
@@ -130,6 +134,7 @@ private fun AlertContent(alert: LocalAlert, onDone: () -> Unit, onAskHelp: () ->
                     DarkButton("Entendi", onClick = onDone, modifier = Modifier.fillMaxWidth())
                     PlainButton("Pedir ajuda a um familiar", onClick = onAskHelp, modifier = Modifier.fillMaxWidth())
                 }
+                PaidButton(onPaid)
             }
         }
     }

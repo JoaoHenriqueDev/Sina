@@ -8,6 +8,9 @@ import br.ia.sina.api.analysis.model.AnalysisCache;
 import br.ia.sina.api.analysis.model.Engine;
 import br.ia.sina.api.analysis.model.LocalSignal;
 import br.ia.sina.api.analysis.model.ScamType;
+import br.ia.sina.api.analysis.model.Source;
+import br.ia.sina.api.common.ApiException;
+import br.ia.sina.api.common.ErrorCode;
 import br.ia.sina.api.analysis.model.Verdict;
 import br.ia.sina.api.analysis.openai.LlmVerdict;
 import br.ia.sina.api.analysis.openai.OpenAiClient;
@@ -72,6 +75,9 @@ public class AnalysisService {
     }
 
     public AnalyzeResponse analyze(Device device, AnalyzeRequest request) {
+        if (request.source() == Source.MANUAL) {
+            throw new ApiException(ErrorCode.VALIDATION_ERROR, "Use POST /v1/alerts/manual para o aviso manual");
+        }
         limiter.acquire(device.getId());
         List<LocalSignal> signals = request.localSignals() == null ? List.of() : request.localSignals();
         String hash = textHash(request.text());

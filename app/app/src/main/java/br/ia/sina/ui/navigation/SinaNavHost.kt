@@ -22,6 +22,7 @@ import br.ia.sina.ui.elder.ConsentScreen
 import br.ia.sina.ui.elder.ElderHomeScreen
 import br.ia.sina.ui.elder.ElderSettingsScreen
 import br.ia.sina.ui.elder.NotificationAccessScreen
+import br.ia.sina.ui.elder.PaidScreen
 import br.ia.sina.ui.elder.PairingCodeScreen
 import br.ia.sina.ui.guardian.GuardianAlertDetailScreen
 import br.ia.sina.ui.guardian.GuardianAlertsScreen
@@ -47,6 +48,7 @@ object Routes {
     const val ELDER_CODE = "elder/code"
     const val ELDER_SETTINGS = "elder/settings"
     const val ELDER_ALERT = "elder/alert/{id}"
+    const val ELDER_PAID = "elder/paid"
     const val GUARDIAN_SIGNUP = "guardian/signup"
     const val GUARDIAN_PAIR = "guardian/pair"
     const val GUARDIAN_HOME = "guardian/home"
@@ -191,7 +193,11 @@ fun SinaNavHost(
                 onOpenSettings = { navController.navigate(Routes.ELDER_SETTINGS) },
                 onLinkGuardian = { navController.navigate(Routes.ELDER_CODE) },
                 onEnableAccess = { navController.navigate(Routes.ELDER_ACCESS) },
+                onPaid = { navController.navigate(Routes.ELDER_PAID) },
             )
+        }
+        composable(Routes.ELDER_PAID) {
+            PaidScreen(onBack = { navController.popBackStack() })
         }
         composable(Routes.ELDER_CODE) {
             PairingCodeScreen(onBack = { navController.popBackStack() }, onPaired = { navController.popBackStack() })
@@ -208,6 +214,7 @@ fun SinaNavHost(
                 alertId = entry.arguments?.getString("id").orEmpty(),
                 onDone = { if (!navController.popBackStack(Routes.ELDER_HOME, inclusive = false)) navController.replaceAll(Routes.ELDER_HOME) },
                 onAskHelp = { navController.navigate(Routes.ELDER_CODE) },
+                onPaid = { navController.navigate(Routes.ELDER_PAID) },
             )
         }
         composable(Routes.GUARDIAN_SIGNUP) {

@@ -32,4 +32,7 @@ public final class AlertDtos {
 
     public record AlertPage(List<AlertItem> items, String nextCursor) {
     }
+
+    public record ManualAlertResponse(UUID alertId, boolean guardianNotified) {
+    }
 }
