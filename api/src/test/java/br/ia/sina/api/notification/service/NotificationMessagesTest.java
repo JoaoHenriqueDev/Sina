@@ -50,4 +50,21 @@ class NotificationMessagesTest {
                 .containsEntry("protectedName", "Dona Rosa")
                 .containsEntry("lastSeenAt", "2026-11-10T15:24:00Z");
     }
+
+    @Test
+    void avisoManualPedeParaLigarESemTrecho() {
+        ScamNotification paid = new ScamNotification(UUID.randomUUID(), UUID.randomUUID(), Source.MANUAL,
+                "PIX_JA_FEITO", 1.0, "Dona Rosa avisou que fez um Pix e acha que foi golpe", null, AT);
+
+        EmailContent mail = NotificationMessages.scamEmail(paid, null);
+        assertThat(mail.subject()).isEqualTo("Sina: a pessoa protegida acha que caiu num golpe");
+        assertThat(mail.text()).startsWith("A pessoa protegida avisou pelo Sina, em 10/11/2026 às 12:24")
+                .contains("contestação do Pix").doesNotContain("devolu");
+        assertThat(NotificationMessages.scamEmail(paid, "<b>Rosa</b>").html()).doesNotContain("<b>Rosa");
+
+        assertThat(NotificationMessages.scamPush(paid, "Dona Rosa"))
+                .containsEntry("source", "MANUAL")
+                .containsEntry("scamLabel", "Pix já feito")
+                .doesNotContainKey("messageExcerpt");
+    }
 }
