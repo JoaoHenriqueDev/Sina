@@ -48,6 +48,28 @@ test('política de decisão', () => {
   assert.strictEqual(L.faixa(null, 0.03, 0.8), 'INCERTO');
 });
 
+test('regras baixadas só somam (mesmos casos de RegrasRemotasTest.kt)', () => {
+  assert.ok(L.carregarExtras({regras: [
+    {id: 'R-GOLPE-NOVO', forca: 'FORTE', tipo: 'FALSE_BANK', motivo: 'Teste', modo: 'semNegacao', padroes: [String.raw`\bcartao de ouro\b`]},
+    {id: 'F-OUTRO', forca: 'FRACA', tipo: 'OTHER', motivo: 'Teste', modo: 'todos', padroes: [String.raw`\bvaca\b`, String.raw`\bamarela\b`]},
+    {id: 'R-CONTA-SEGURA', forca: 'FRACA', tipo: 'OTHER', motivo: 'Troca', modo: 'padrao', padroes: ['nunca casa isto']},
+    {id: 'R-QUEBRADA', forca: 'FORTE', tipo: 'OTHER', motivo: 'x', modo: 'padrao', padroes: ['(sem fechar']},
+    {id: 'R-MODO', forca: 'FORTE', tipo: 'OTHER', motivo: 'x', modo: 'outro', padroes: ['a']},
+  ], marcas: ['bancoxpto', 'X Y'], marcasLongas: ['cooperbanco']}));
+  const ids = t => L.regras(t).map(r => r.id);
+  assert.deepStrictEqual(L.EXTRAS.regras.map(r => r.id), ['R-GOLPE-NOVO', 'F-OUTRO']);
+  assert.ok(ids('Seu Cartão de Ouro foi liberado, confirme agora').includes('R-GOLPE-NOVO'));
+  assert.ok(!ids('Nunca peça o cartao de ouro por mensagem').includes('R-GOLPE-NOVO'));
+  assert.ok(ids('a vaca amarela').includes('F-OUTRO'));
+  assert.strictEqual(L.regras('Transfira seu saldo para a conta segura agora').find(r => r.id === 'R-CONTA-SEGURA').forca, 'FORTE');
+  assert.strictEqual(L.avaliarDominio('bancoxpto-seguro.com'), 'IMITACAO');
+  assert.strictEqual(L.avaliarDominio('cooperbancco.net'), 'IMITACAO');
+  assert.strictEqual(L.avaliarDominio('banco.bradesco.com.br'), 'OFICIAL');
+  assert.ok(!L.carregarExtras(null));
+  L.carregarExtras({});
+  assert.strictEqual(L.avaliarDominio('bancoxpto-seguro.com'), 'DESCONHECIDO');
+});
+
 test('o modelo da demo é o mesmo do APK', () => {
   const apk = path.join(__dirname, '../../app/app/src/main/assets/filter-model.json');
   if (!fs.existsSync(apk)) return;

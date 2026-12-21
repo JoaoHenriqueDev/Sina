@@ -614,6 +614,7 @@ Object.assign(P, {
 
   onRegistered() {
     DEMO.protectedId = P.deviceId;
+    if (typeof SinaLocal !== 'undefined') api(P.token, 'GET', '/v1/rules').then(SinaLocal.carregarExtras).catch(() => {});
     if (!P.timers) P.timers = [setInterval(() => P.beat(), 60000), setInterval(() => P.poll(), 4000)];
     P.go('access', 'first');
   },

@@ -113,7 +113,7 @@
   function imitaMarca(rotulo) {
     const limpo = desfazTroca(rotulo);
     const palavras = limpo.split(/[-_]/).filter(Boolean).concat(limpo.replace(/[-_]/g, ''));
-    return palavras.some(p => MARCAS.has(p) || MARCAS_LONGAS.some(m =>
+    return palavras.some(p => MARCAS.has(p) || EXTRAS.marcas.has(p) || MARCAS_LONGAS.concat(EXTRAS.marcasLongas).some(m =>
       p.startsWith(m) || p.endsWith(m) ||
       (p.length >= m.length && p.length <= m.length + 1 && distancia(p, m) <= (m.length >= 9 ? 2 : 1))));
   }
@@ -204,9 +204,33 @@
     const n = normalize(textoAnonimizado);
     const porSinal = Object.keys(SINAIS).filter(s => sinais.includes(s)).map(s => SINAIS[s]);
     const vistos = new Set();
-    return porSinal.concat(REGRAS.filter(r => r.f(n, textoAnonimizado)))
+    return porSinal.concat(REGRAS.concat(EXTRAS.regras).filter(r => r.f(n, textoAnonimizado)))
       .filter(r => !vistos.has(r.id) && vistos.add(r.id))
       .map(({id, forca, tipo, motivo}) => ({id, forca, tipo, motivo}));
+  }
+
+  // ---------- RegrasRemotas ----------
+  // Regras e marcas baixadas da API (GET /v1/rules). Só somam: ID de regra do app é ignorado e não há site oficial novo.
+  const EXTRAS = {regras: [], marcas: new Set(), marcasLongas: []};
+  const ID = /^(R|F)-[A-Z0-9-]+$/, MARCA = /^[a-z0-9]{3,30}$/;
+
+  function regraExtra(r) {
+    try {
+      if (!ID.test(r.id) || !['FORTE', 'FRACA'].includes(r.forca) || !r.padroes.length || r.padroes.some(p => p.length > 1000)) return null;
+      const um = () => { if (r.padroes.length !== 1) throw new Error('um padrão só'); return r.padroes[0]; };
+      const f = r.modo === 'padrao' ? re(um()) : r.modo === 'semNegacao' ? semNegacao(um()) : r.modo === 'todos' ? todos(...r.padroes) : null;
+      return f && {id: r.id, forca: r.forca, tipo: r.tipo, motivo: r.motivo, f};
+    } catch (e) { return null; }
+  }
+
+  function carregarExtras(a) {
+    if (!a || typeof a !== 'object') return false;
+    const doApp = new Set(REGRAS.map(r => r.id)), vistos = new Set();
+    EXTRAS.regras = (a.regras || []).slice(0, 200)
+      .filter(r => r && !doApp.has(r.id) && !vistos.has(r.id) && vistos.add(r.id)).map(regraExtra).filter(Boolean);
+    EXTRAS.marcas = new Set((a.marcas || []).filter(m => MARCA.test(m)));
+    EXTRAS.marcasLongas = (a.marcasLongas || []).filter(m => MARCA.test(m));
+    return true;
   }
 
   // ---------- DecisionPolicy ----------
@@ -233,6 +257,6 @@
     return {acao, ia, risco, regras: acertos, fortes: acertos.filter(a => a.forca === 'FORTE')};
   }
 
-  const api = {normalize, features, sigmoid, filtro, registravel, avaliarDominio, distancia, regras, faixa, decidir, analisar, REGRAS};
+  const api = {normalize, features, sigmoid, filtro, registravel, avaliarDominio, distancia, regras, faixa, decidir, analisar, REGRAS, EXTRAS, carregarExtras};
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.SinaLocal = api;
 })(this);
