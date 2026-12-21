@@ -32,7 +32,7 @@ class PaidNavigationTest {
                 composable(Routes.ELDER_HOME) {
                     ElderHomeScreen(
                         onOpenAlert = {}, onOpenSettings = {}, onLinkGuardian = {}, onEnableAccess = {},
-                        onPaid = { nav.navigate(Routes.ELDER_PAID) },
+                        onPaid = { nav.navigate(Routes.ELDER_PAID) }, onCheck = {},
                     )
                 }
                 composable(Routes.ELDER_PAID) { PaidScreen(onBack = { nav.popBackStack() }) }
