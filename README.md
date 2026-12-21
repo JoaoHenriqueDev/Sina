@@ -63,7 +63,24 @@ O modo em que mensagens normais ficam no celular vem desligado: o filtro sozinho
 
 ### Como atualizar a detecção
 
-Golpes mudam rápido. Por isso a decisão final fica na nuvem: a IA da API reconhece golpes novos sem precisar de uma versão nova do app, e o prompt e o modelo mudam com um deploy da API ([`OpenAiClient.java`](api/src/main/java/br/ia/sina/api/analysis/openai/OpenAiClient.java) e a variável `OPENAI_MODEL`). As regras e o filtro do celular servem para avisar mais cedo e sem internet, e são atualizados assim:
+Golpes mudam rápido. Por isso a decisão final fica na nuvem: a IA da API reconhece golpes novos sem precisar de uma versão nova do app, e o prompt e o modelo mudam com um deploy da API ([`OpenAiClient.java`](api/src/main/java/br/ia/sina/api/analysis/openai/OpenAiClient.java) e a variável `OPENAI_MODEL`). As regras e o filtro do celular servem para avisar mais cedo e sem internet.
+
+**Sem versão nova do app:** regras e marcas imitadas extras ficam em [`api/src/main/resources/rules/extras.json`](api/src/main/resources/rules/extras.json) e chegam aos celulares com um deploy da API. O app baixa o arquivo de `GET /v1/rules` no máximo a cada 6 horas, junto com o sinal de vida, e guarda a última versão; a demo baixa ao cadastrar a pessoa protegida. As extras só somam: uma regra com o ID de uma regra do app é ignorada, e o arquivo não tem como declarar um site oficial, então uma API invadida não consegue desligar a proteção. O `RulesControllerTest` confere o arquivo antes do deploy, porque o app pula em silêncio uma regra inválida.
+
+```json
+{
+  "regras": [
+    {"id": "R-EXEMPLO", "forca": "FORTE", "tipo": "FALSE_BANK", "motivo": "Explica o golpe em uma frase",
+     "modo": "semNegacao", "padroes": ["\\bcartao de ouro\\b"]}
+  ],
+  "marcas": ["bancoxpto"],
+  "marcasLongas": ["cooperbanco"]
+}
+```
+
+Os padrões rodam no texto normalizado (sem acento, minúsculo, dígitos viram `0`). `modo`: `padrao` (um padrão), `semNegacao` (um padrão que não conta logo depois de "nunca", "não"...) ou `todos` (todos os padrões precisam casar). `marcas` são palavras inteiras do domínio; `marcasLongas` também contam como prefixo, sufixo e grafia parecida. A regra forte segue a mesma exigência do passo 1 abaixo.
+
+**Com versão nova do app:**
 
 1. **Nova regra:** entra em [`ScamRules.kt`](app/app/src/main/java/br/ia/sina/protection/ScamRules.kt) com um ID e um caso em `ScamRulesTest.kt`. Para ser forte, ela não pode disparar em nenhuma mensagem normal do corpus: `SINA_CORPUS=<caminho>/corpus_regras.jsonl ./gradlew testDebugUnitTest` roda o `ScamRulesCorpusTest`. Se disparar, ela entra como fraca.
 2. **Novo site oficial ou marca imitada:** entra na lista de [`DomainCheck.kt`](app/app/src/main/java/br/ia/sina/protection/DomainCheck.kt), com um caso em `DomainCheckTest.kt`.
@@ -71,7 +88,6 @@ Golpes mudam rápido. Por isso a decisão final fica na nuvem: a IA da API recon
 4. **Filtro com IA:** é treinado fora deste repositório, num pipeline com Docker que gera o corpus sintético, treina, avalia e exporta o `filter-model.json`. O corpus não fica no repositório porque é gerado. O modelo novo substitui `app/app/src/main/assets/filter-model.json` e `docs/demo/filter-model.json`.
 5. **Conferir:** rodar de novo a [avaliação](#qualidade-da-detecção) com `eval/avaliar.py` e o teste de injeção antes de publicar.
 
-Próximo passo: o app baixar as regras e a lista de sites da API, para atualizar sem publicar uma versão nova na loja.
 
 ## Experimente
 
@@ -274,6 +290,7 @@ Autenticação por `Authorization: Bearer <deviceToken>`. A API guarda só o has
 | `DELETE /v1/pairings/{id}` | ambos | Desfaz a ligação |
 | `POST /v1/analyze` | protegido | Analisa o texto anonimizado de uma mensagem |
 | `GET /v1/alerts` | familiar | Histórico de alertas, paginado |
+| `GET /v1/rules` | ambos | Regras e marcas extras para o celular (veja [Como atualizar a detecção](#como-atualizar-a-detecção)) |
 | `POST /interesse` | público (site) | Formulário "Quero testar": manda o pedido por e-mail para a equipe, sem salvar no banco |
 
 Erros vêm no formato `{"error": {"code": "...", "message": "..."}}`.
