@@ -247,12 +247,13 @@ Abra `http://localhost:8099/?api=http://localhost:8081`. Sem o parâmetro `api`,
 Requisitos: Android Studio e um projeto Firebase com o app `br.ia.sina` cadastrado.
 
 1. Coloque o `google-services.json` do seu projeto Firebase em `app/app/`. Ele não fica no repositório.
-2. Abra a pasta `app/` no Android Studio, ou gere o APK pelo terminal informando o endereço da API:
+2. Abra a pasta `app/` no Android Studio, ou gere o APK pelo terminal:
    ```bash
    cd app
-   ./gradlew assembleDebug -Psina.apiBaseUrl=http://10.0.2.2:8081/
+   ./gradlew assembleDebug    # usa a API local: http://10.0.2.2:8081/
+   ./gradlew assembleRelease  # usa a API publicada: https://sinaapimobile.sina.ia.br/
    ```
-   `10.0.2.2` é o endereço do computador visto pelo emulador. Para um celular real, use o endereço da API publicada.
+   `10.0.2.2` é o endereço do computador visto pelo emulador. Para usar outro endereço em qualquer um dos dois, passe `-Psina.apiBaseUrl=<endereço>`.
 3. Instale em um aparelho ou emulador com Android 8 ou superior.
 
 No Android 13 ou superior, um APK instalado fora da Play Store precisa da opção **Permitir configurações restritas**, nas informações do app, antes de liberar o acesso às notificações.
