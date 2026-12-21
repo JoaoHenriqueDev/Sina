@@ -41,7 +41,7 @@ private data class ConsentItem(val icon: LineIcons, val title: String, val text:
 
 private val items = listOf(
     ConsentItem(LineIcons.PersonAdd, "Seu cadastro", "Nome, e-mail e telefone ficam guardados no Sina para identificar você e ligar seu familiar."),
-    ConsentItem(LineIcons.Lock, "Dados das mensagens ficam no celular", "Nomes, números, valores e códigos são trocados por marcadores antes do envio."),
+    ConsentItem(LineIcons.Lock, "Dados das mensagens ficam no celular", "Nomes, números, valores e códigos são trocados por marcadores antes do envio. Quando você confere um print, a imagem é lida no celular e só o texto anonimizado é enviado."),
     ConsentItem(LineIcons.Sparkle, "Análise por inteligência artificial", "O texto anonimizado é analisado pela OpenAI, configurada para não armazenar as conversas."),
     ConsentItem(
         LineIcons.Bell,

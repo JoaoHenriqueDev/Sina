@@ -33,7 +33,8 @@ O Sina fica no celular da pessoa protegida e confere cada notificação de SMS e
 5. **A pessoa é avisada.** Se for golpe, aparece um aviso grande, em linguagem simples, dizendo o que fazer: "Não faça o Pix. Ligue para seu familiar no número de sempre."
 6. **A família fica sabendo.** O familiar ligado recebe uma notificação e um e-mail com o tipo do golpe, um resumo e um trecho sem dados pessoais, e pode ligar para a pessoa com um toque.
 7. **Se a pessoa já pagou, o app ajuda.** O botão vermelho "Fiz um Pix e acho que foi golpe" mostra o passo a passo (ligar para o banco e pedir a contestação do Pix, guardar o comprovante, não apagar a conversa, registrar o boletim de ocorrência e trocar senhas) e avisa a família na hora, sem passar pela IA. O app não promete a devolução: quem decide é o banco.
-8. **A proteção é vigiada.** Se o celular da pessoa protegida parar de mandar sinal por 30 minutos, por exemplo porque o acesso às notificações foi desligado, o familiar é avisado.
+8. **Dá para conferir uma mensagem na mão.** No botão "Conferir uma mensagem", ou pelo menu Compartilhar de outro app, a pessoa escolhe um print ou cola o texto. O print é lido no próprio celular (reconhecimento de texto do ML Kit) e não é guardado; o texto passa pelo mesmo anonimizador, pelas regras e pelo filtro do celular e vai para a API, com a resposta na hora. Sem internet, aparece só o resultado das regras do celular. A família é avisada pela mesma regra de sempre (golpe com certeza de pelo menos 0,8).
+9. **A proteção é vigiada.** Se o celular da pessoa protegida parar de mandar sinal por 30 minutos, por exemplo porque o acesso às notificações foi desligado, o familiar é avisado.
 
 Há dois papéis, cada um no seu celular:
 
@@ -303,6 +304,7 @@ Erros vêm no formato `{"error": {"code": "...", "message": "..."}}`.
 ## Privacidade
 
 - O texto é anonimizado no celular antes de sair dele. O nome de quem mandou, telefones, CPF, e-mails, valores, links e códigos são trocados por marcadores e não chegam à API.
+- Na conferência de um print, a imagem é lida no aparelho e não é guardada nem enviada; só o texto anonimizado é enviado. Como um print não traz o remetente separado, um nome escrito no texto (por exemplo, no topo da conversa) pode não ser trocado por marcador; telefones, CPF, e-mails, valores, links e códigos são.
 - A OpenAI recebe só o texto anonimizado, sem armazenamento (`store: false`).
 - O Sina guarda o cadastro (nome, e-mail e telefone), as ligações, o resultado das análises e o texto anonimizado dos alertas, limitado a 300 caracteres. O texto original da mensagem nunca é guardado.
 - O cache de análises usa só o hash do texto e expira em 7 dias.
