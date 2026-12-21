@@ -29,6 +29,9 @@ data class CodeResponse(val code: String, val expiresAt: String)
 data class RedeemRequest(val code: String)
 
 @Serializable
+data class ManualAlertResponse(val alertId: String, val guardianNotified: Boolean)
+
+@Serializable
 data class PeerDevice(
     val deviceId: String,
     val displayName: String? = null,
@@ -112,6 +115,10 @@ interface SinaApi {
 
     @POST("v1/pairings")
     suspend fun redeem(@Body body: RedeemRequest): PairingItem
+
+    /** Botão "Fiz um Pix e acho que foi golpe": a API avisa a família sem passar pela IA. */
+    @POST("v1/alerts/manual")
+    suspend fun reportPaid(): ManualAlertResponse
 
     /** Regras extras para o celular (RegrasRemotas); o corpo vai inteiro para o arquivo local. */
     @GET("v1/rules")

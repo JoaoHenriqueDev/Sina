@@ -1,5 +1,6 @@
 package br.ia.sina.ui.guardian
 
+import br.ia.sina.data.sourceLabel
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -130,7 +131,7 @@ fun GuardianAlertsScreen(onTab: (GuardianTab) -> Unit, onOpenAlert: (String) -> 
                         )
                         alert.familySummary?.let { Text(it, style = SinaText.body(14, 20), color = SinaColors.TextSecondary) }
                         Text(
-                            "${names[alert.protectedDeviceId] ?: "Pessoa protegida"} · ${if (alert.source == "WHATSAPP") "WhatsApp" else "SMS"}",
+                            "${names[alert.protectedDeviceId] ?: "Pessoa protegida"} · ${sourceLabel(alert.source)}",
                             style = SinaText.body(12, 17),
                             color = SinaColors.TextSecondary,
                         )

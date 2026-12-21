@@ -51,6 +51,7 @@ fun ElderHomeScreen(
     onOpenSettings: () -> Unit,
     onLinkGuardian: () -> Unit,
     onEnableAccess: () -> Unit,
+    onPaid: () -> Unit,
 ) {
     val context = LocalContext.current
     val c = context.container
@@ -125,6 +126,7 @@ fun ElderHomeScreen(
             Text("Seu familiar é notificado só em caso de golpe.", style = SinaText.body(13, 18), color = SinaColors.TextSecondary, modifier = Modifier.padding(horizontal = 8.dp))
             PushDown()
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                PaidButton(onPaid)
                 if (!listenerOn) {
                     DarkButton("Ativar acesso às notificações", onClick = onEnableAccess, modifier = Modifier.fillMaxWidth())
                     PlainButton("Ligar familiar", onClick = onLinkGuardian, modifier = Modifier.fillMaxWidth())

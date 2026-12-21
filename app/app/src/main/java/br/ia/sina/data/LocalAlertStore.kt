@@ -21,7 +21,22 @@ data class LocalAlert(
     val guardianNotified: Boolean,
 )
 
-enum class MessageSource(val label: String) { SMS("SMS"), WHATSAPP("WhatsApp") }
+enum class MessageSource(val label: String) {
+    SMS("SMS"),
+    WHATSAPP("WhatsApp"),
+    /** Aviso da própria pessoa ("fiz um Pix e acho que foi golpe"). */
+    MANUAL("Aviso seu"),
+    /** Mensagem compartilhada com o app ou colada nele para conferir. */
+    SHARED("Mensagem conferida"),
+}
+
+/** Como o familiar vê a origem de um alerta que chegou da API (o campo source vem como texto). */
+fun sourceLabel(source: String?): String = when (source) {
+    "WHATSAPP" -> "WhatsApp"
+    "MANUAL" -> "Aviso da pessoa"
+    "SHARED" -> "Mensagem conferida no app"
+    else -> "SMS"
+}
 
 private val Context.alertStore by preferencesDataStore("alerts")
 

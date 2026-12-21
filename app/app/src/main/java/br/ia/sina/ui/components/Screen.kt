@@ -151,22 +151,29 @@ fun ColumnScope.Sheet(
 fun ColumnScope.PushDown() = Spacer(Modifier.weight(1f))
 
 @Composable
-fun DarkButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, icon: LineIcons? = null) {
+fun DarkButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    icon: LineIcons? = null,
+    container: Color = SinaColors.Dark,
+) {
     Button(
         onClick = onClick,
         enabled = enabled,
         shape = SinaShapes.Button,
         colors = ButtonDefaults.buttonColors(
-            containerColor = SinaColors.Dark,
+            containerColor = container,
             contentColor = Color.White,
-            disabledContainerColor = SinaColors.Dark.copy(alpha = 0.38f),
+            disabledContainerColor = container.copy(alpha = 0.38f),
             disabledContentColor = Color.White.copy(alpha = 0.7f),
         ),
         contentPadding = PaddingValues(horizontal = 24.dp),
         modifier = modifier.height(56.dp),
     ) {
         if (icon != null) {
-            LineIcon(icon, SinaColors.Orange, strokeWidth = if (icon == LineIcons.PersonAdd || icon == LineIcons.Phone) 2.2f else 2.4f)
+            LineIcon(icon, if (container == SinaColors.Dark) SinaColors.Orange else Color.White, strokeWidth = if (icon == LineIcons.PersonAdd || icon == LineIcons.Phone) 2.2f else 2.4f)
             Spacer(Modifier.width(12.dp))
         }
         Text(text, style = SinaText.Button)

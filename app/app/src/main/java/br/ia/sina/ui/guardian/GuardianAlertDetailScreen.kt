@@ -1,5 +1,6 @@
 package br.ia.sina.ui.guardian
 
+import br.ia.sina.data.sourceLabel
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -102,7 +103,7 @@ private fun ColumnScope.DetailBody(l: DetailLoad.Ready) {
         WhiteCard {
             InfoRow("Pessoa", l.person)
             Divider()
-            InfoRow("Recebida por", if (alert.source == "WHATSAPP") "WhatsApp" else "SMS")
+            InfoRow("Origem", sourceLabel(alert.source))
             Divider()
             InfoRow("Quando", whenText)
         }
@@ -126,10 +127,14 @@ private fun ColumnScope.DetailBody(l: DetailLoad.Ready) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             SheetSection("O que fazer", Modifier.padding(horizontal = 4.dp))
             Column(Modifier.padding(start = 4.dp, end = 4.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                listOf(
+                (if (alert.source == "MANUAL") listOf(
+                    "Ligue agora para ${l.person} no número de sempre.",
+                    "Ajude a ligar para o banco pelo número do app ou do cartão e pedir a contestação do Pix por golpe. Quanto antes, melhor.",
+                    "Guardem o comprovante e a conversa, registrem o boletim de ocorrência e troquem as senhas.",
+                ) else listOf(
                     "Ligue para ${l.person} e confirme que não houve pagamento nem envio de código.",
                     "Se houve pagamento por Pix, peça ao banco a devolução pelo MED do Pix.",
-                ).forEachIndexed { i, step ->
+                )).forEachIndexed { i, step ->
                     Row {
                         Text("${i + 1}.", style = SinaText.body(15, 22), color = SinaColors.TextPrimary, modifier = Modifier.width(20.dp))
                         Text(step, style = SinaText.body(15, 22), color = SinaColors.TextPrimary)

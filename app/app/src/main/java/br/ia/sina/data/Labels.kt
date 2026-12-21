@@ -10,6 +10,7 @@ fun scamTypeLabel(scamType: String?): String = when (scamType) {
     "FAKE_INVESTMENT" -> "falso investimento"
     "FALSE_BENEFIT" -> "falso benefício"
     "CLONED_ACCOUNT" -> "conta clonada"
+    "PIX_JA_FEITO" -> "Pix já feito"
     else -> "mensagem suspeita"
 }
 
@@ -28,6 +29,7 @@ fun scamTypeDescription(scamType: String?): String = when (scamType) {
     "FAKE_INVESTMENT" -> "Promete lucro fácil para pedir dinheiro."
     "FALSE_BENEFIT" -> "Fala de benefício do governo para pedir dados ou pagamento."
     "CLONED_ACCOUNT" -> "Conta de alguém conhecido pedindo dinheiro."
+    "PIX_JA_FEITO" -> "A pessoa avisou que fez um Pix e acha que foi golpe."
     else -> "Mensagem com sinais de golpe."
 }
 

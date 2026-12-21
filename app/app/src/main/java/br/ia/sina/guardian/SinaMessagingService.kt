@@ -53,16 +53,21 @@ class SinaMessagingService : FirebaseMessagingService() {
         if (!AlertNotifier.canPost(this)) return
         val protectedId = data["protectedDeviceId"].orEmpty()
         val name = c.guardian.nameOf(protectedId, data["protectedName"])
-        val source = data["source"]?.let { runCatching { MessageSource.valueOf(it) }.getOrNull() }?.label ?: "mensagem"
+        val source = data["source"]?.let { runCatching { MessageSource.valueOf(it) }.getOrNull() }
         val label = data["scamLabel"] ?: "Golpe"
         val summary = data["familySummary"]?.takeIf { it.isNotBlank() }
-        val text = listOfNotNull("$label no $source.", summary, "O aviso já apareceu no celular. Ligue para confirmar que não houve pagamento.")
-            .joinToString(" ")
+        val paid = source == MessageSource.MANUAL
+        val text = if (paid) {
+            "$name avisou que fez um Pix e acha que foi golpe. Ligue agora e ajude a pedir a contestação ao banco."
+        } else {
+            listOfNotNull("$label no ${source?.label ?: "mensagem"}.", summary, "O aviso já apareceu no celular. Ligue para confirmar que não houve pagamento.")
+                .joinToString(" ")
+        }
         val id = alertId.hashCode()
         val notification = NotificationCompat.Builder(this, AlertNotifier.CHANNEL_SCAM)
             .setSmallIcon(R.drawable.ic_stat_sina)
             .setColor(ContextCompat.getColor(this, R.color.sina_scam))
-            .setContentTitle("$name recebeu um golpe")
+            .setContentTitle(if (paid) "$name acha que caiu num golpe" else "$name recebeu um golpe")
             .setContentText(text)
             .setStyle(NotificationCompat.BigTextStyle().bigText(text))
             .setPriority(NotificationCompat.PRIORITY_HIGH)
