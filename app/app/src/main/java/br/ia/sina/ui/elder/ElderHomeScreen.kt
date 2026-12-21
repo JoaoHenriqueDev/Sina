@@ -34,6 +34,7 @@ import br.ia.sina.ui.components.Divider
 import br.ia.sina.ui.components.HeroText
 import br.ia.sina.ui.components.HeroTitle
 import br.ia.sina.ui.components.LineIcons
+import br.ia.sina.ui.components.OutlineDarkButton
 import br.ia.sina.ui.components.Pill
 import br.ia.sina.ui.components.PlainButton
 import br.ia.sina.ui.components.PushDown
@@ -52,6 +53,7 @@ fun ElderHomeScreen(
     onLinkGuardian: () -> Unit,
     onEnableAccess: () -> Unit,
     onPaid: () -> Unit,
+    onCheck: () -> Unit,
 ) {
     val context = LocalContext.current
     val c = context.container
@@ -126,6 +128,7 @@ fun ElderHomeScreen(
             Text("Seu familiar é notificado só em caso de golpe.", style = SinaText.body(13, 18), color = SinaColors.TextSecondary, modifier = Modifier.padding(horizontal = 8.dp))
             PushDown()
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlineDarkButton("Conferir uma mensagem", onClick = onCheck)
                 PaidButton(onPaid)
                 if (!listenerOn) {
                     DarkButton("Ativar acesso às notificações", onClick = onEnableAccess, modifier = Modifier.fillMaxWidth())
