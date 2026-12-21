@@ -182,7 +182,7 @@ flowchart TB
   <tr><td>Push</td><td>Firebase Cloud Messaging via Firebase Admin SDK</td><td><span class="tag ok">definido</span></td><td>Só mensagens de dados com prioridade alta; sem Auth nem Firestore</td></tr>
   <tr><td>E-mail</td><td>Resend (API HTTP)</td><td><span class="tag ok">definido</span></td><td>Remetente <code>alerta@sina.ia.br</code>; domínio verificado com SPF, DKIM e DMARC</td></tr>
   <tr><td>Identidade dos dispositivos</td><td>Token próprio gerado no primeiro uso, guardando só o HMAC-SHA256</td><td><span class="tag ok">definido</span></td><td>Sem cadastro nem senha</td></tr>
-  <tr><td>Pareamento</td><td>Código de 6 dígitos, uso único, válido por 10 minutos; o QR carrega o mesmo código</td><td><span class="tag ok">definido</span></td><td>5 tentativas erradas a cada 10 minutos por familiar</td></tr>
+  <tr><td>Pareamento</td><td>Código de 8 números, uso único, válido por 10 minutos; o QR carrega o mesmo código</td><td><span class="tag ok">definido</span></td><td>5 tentativas erradas a cada 10 minutos por familiar</td></tr>
   <tr><td>Limite e cache</td><td>30 análises por minuto por dispositivo (folga para reanálises da mesma conversa); cache por hash do texto por 7 dias</td><td><span class="tag ok">definido</span></td><td>Limites em memória, suficientes para uma instância</td></tr>
   <tr><td>Envio assíncrono e tarefas agendadas</td><td><code>@Async</code> e <code>@Scheduled</code> do Spring</td><td><span class="tag ok">definido</span></td><td>Push e e-mail não atrasam a resposta; aviso de inatividade e limpeza do cache</td></tr>
   <tr><td>Testes</td><td>JUnit 5, Mockito e MockMvc contra PostgreSQL real, mais o dataset de golpes</td><td><span class="tag ok">definido</span></td><td>55 testes; OpenAI, FCM e Resend simulados</td></tr>
@@ -287,9 +287,9 @@ erDiagram
 <p><code>PUT /v1/devices/me/fcm-token</code> recebe <code>{ "fcmToken": "..." }</code> e responde <code>204</code>. <code>POST /v1/devices/me/heartbeat</code> recebe <code>{ "listenerEnabled": true }</code> e responde <code>204</code>. O app do idoso envia o sinal a cada 15 minutos; a API só atualiza <code>last_seen_at</code> quando <code>listenerEnabled</code> é <code>true</code>. Sem sinal por 30 minutos, a proteção é considerada <code>INACTIVE</code> e os familiares recebem <code>PROTECTION_INACTIVE</code>. Um heartbeat válido libera um novo aviso.</p>
 
 <h3>Pareamento</h3>
-<p><code>POST /v1/pairing-codes</code> (idoso) responde <code>201</code>. O código tem 6 dígitos, vale 10 minutos e só pode ser usado uma vez; gerar outro invalida o anterior. O QR carrega <code>sina://pair?code=483920</code>. Depois de 5 códigos errados em 10 minutos, o familiar recebe <code>429</code>.</p>
-<pre><code>{ "code": "483920", "expiresAt": "2026-11-09T15:34:00Z" }</code></pre>
-<p><code>POST /v1/pairings</code> (familiar) recebe <code>{ "code": "483920" }</code> e responde <code>201</code>:</p>
+<p><code>POST /v1/pairing-codes</code> (idoso) responde <code>201</code>. O código tem 8 números, vale 10 minutos e só pode ser usado uma vez; gerar outro invalida o anterior. O QR carrega <code>sina://pair?code=48392017</code>. Depois de 5 códigos errados em 10 minutos, o familiar recebe <code>429</code>.</p>
+<pre><code>{ "code": "48392017", "expiresAt": "2026-11-09T15:34:00Z" }</code></pre>
+<p><code>POST /v1/pairings</code> (familiar) recebe <code>{ "code": "48392017" }</code> e responde <code>201</code>:</p>
 <pre><code>{ "pairingId": "7c9e...", "protected": { "deviceId": "b3f1...", "displayName": "Dona Maria" } }</code></pre>
 <p><code>GET /v1/pairings</code> devolve, para o familiar, o estado de cada protegido:</p>
 <pre><code>{ "items": [ { "pairingId": "7c9e...", "protected": { "deviceId": "b3f1...", "displayName": "Dona Maria", "protectionStatus": "ACTIVE", "lastSeenAt": "2026-11-09T15:20:00Z" } } ] }</code></pre>
